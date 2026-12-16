@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030a1c">
+<title>BD BOT TEAM RUN WEB</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030a1c;--card:#091531;--line:#1a2a55;--tx:#e9efff;--mu:#8da1d4;--ac:#4d8dff;--ok:#2fd27c;--bad:#ff5b6b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.55 "Hind Siliguri",system-ui,sans-serif;color:var(--tx);
+background:radial-gradient(800px 480px at 85% -8%,#123a8a55,transparent),radial-gradient(700px 420px at -8% 105%,#3a1d7a44,transparent),var(--bg)}
+.w{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;margin:0;flex:1;min-width:140px;font-weight:700}
+h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mu);margin:0 0 16px}
+button,input,textarea{font:inherit;color:var(--tx)}
+button{cursor:pointer;border:1px solid var(--line);background:#0d1c40;border-radius:10px;padding:7px 13px}
+button:hover{border-color:var(--ac)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.d{border-color:#5a2230;color:#ffb3bb}
+.lang button{padding:5px 10px}.lang button.on{background:var(--ac);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+input,textarea{width:100%;background:#050f26;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical;font-family:ui-monospace,monospace;font-size:12.5px}
+label{display:block;margin:12px 0 5px;color:var(--mu);font-size:13.5px}
+a{color:#7fb0ff}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.nm{flex:1;min-width:150px;word-break:break-all;font-weight:600}
+.tag{font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:400}
+.st{font-size:13px;color:var(--mu);width:100%}
+.m{position:fixed;inset:0;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:5}
+.m.on{display:flex}.m .card{width:100%;max-width:560px;margin:0}
+pre{background:#050f26;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;max-height:200px;overflow:auto;margin:12px 0 0}
+ol,ul{padding-left:20px;margin:6px 0 12px}li{margin:4px 0}
+footer{text-align:center;color:var(--mu);font-size:13.5px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+footer b{color:var(--tx);display:block;font-size:15px;margin:2px 0 8px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.m.on .card{animation:u .18s ease-out}@keyframes u{from{transform:translateY(10px);opacity:0}}}
+</style>
+<style>
+:root{--bg:#020817;--line:#17407f;--ac:#2aa9ff;--mu:#7fa6d9}
+body{font-family:"Space Mono","Hind Siliguri",monospace;font-size:14px;background:#020817}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.w{max-width:600px;margin:14px auto;padding:18px 16px 26px;background:#040d24cc;border:1px solid #1b5fb8;border-radius:20px;box-shadow:0 0 40px #1b6fff33,inset 0 0 40px #0a2a6622}
+.logo{width:92px;height:92px;margin:2px auto 8px;position:relative;display:grid;place-items:center}
+.logo::before{content:"";position:absolute;inset:0;border:2px dashed #2aa9ff;border-radius:50%;animation:sp 14s linear infinite}
+header{justify-content:center}
+h1,h2{font-family:Orbitron,"Hind Siliguri",sans-serif;color:#5cc8ff;text-shadow:0 0 12px #2aa9ffaa}
+h1{flex:1 0 100%;text-align:center;font-size:25px}
+h1::before{content:"> "}
+h1::after{content:"▍";animation:bl 1s steps(2) infinite}
+.intro{border:1px solid var(--line);background:#06142f;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.intro b{color:#7fd3ff;display:block;margin-bottom:6px}
+.intro p{margin:5px 0;color:#bcd2f2;min-height:1.5em}
+.card{background:#06122dd9;border-color:var(--line);box-shadow:0 0 18px #0b3a8a22}
+button{background:#0a1a3d;border-color:#1d4f9a}
+button.p{background:linear-gradient(90deg,#2347c9,#2aa9ff 65%,#86dbff);border-color:#2aa9ff;color:#fff;font-weight:700;text-shadow:0 0 8px #0006;box-shadow:0 0 18px #2aa9ff66}
+.lang button.on{background:var(--ac);color:#031030}
+footer{border-top:0}
+.me{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);display:block;margin:4px auto 10px;animation:gl 3s ease-in-out infinite}
+footer small{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:var(--mu)}
+footer b.cr{font-size:17px;margin:4px 0 14px;background:linear-gradient(90deg,#5cc8ff,#fff,#5cc8ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+.wa{display:inline-flex;align-items:center;gap:10px;text-align:left;line-height:1.25;background:linear-gradient(90deg,#1b8a48,#18c36b);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:8px 20px 8px 10px;box-shadow:0 0 20px #18c36b55}
+.wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes bl{50%{opacity:0}}@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes gl{50%{box-shadow:0 0 12px #2aa9ff55}0%,100%{box-shadow:0 0 30px #2aa9ffcc}}@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.cline{text-align:center;color:var(--mu);font-size:12.5px;margin:-2px 0 12px}
+.credit{background:linear-gradient(90deg,#5cc8ff,#fff,#5cc8ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:6px}
+.tl{background:#050f26;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tl small{display:block;color:var(--mu);font-size:11.5px}
+.tl b{font-family:Orbitron,"Hind Siliguri",sans-serif;font-size:14px;color:#9be3ff;font-weight:600;word-break:break-word}
+.bar{display:block;height:4px;background:#0c1f47;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,#2347c9,#2aa9ff);transition:width .6s}
+.sf{margin-top:8px;font-size:12px;color:var(--mu)}
+.pk{font-size:21px!important;background:linear-gradient(90deg,#ff4fa3,#ffc1e3,#c13cff,#ff4fa3);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;animation:pk 3s linear infinite,pg 2.4s ease-in-out infinite}
+@keyframes pk{to{background-position:150% 0}}@keyframes pg{50%{filter:drop-shadow(0 0 16px #ff4fa3)}0%,100%{filter:drop-shadow(0 0 4px #ff4fa388)}}
+.nt{background:#3a0d2b;border:1px solid #ff4fa3;color:#ffd0e8;border-radius:10px;padding:8px 12px;margin-bottom:12px;text-align:center}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tools button{padding:5px 10px;font-size:13px}
+.gr{width:100%;height:34px;margin-top:8px;background:#050f26;border:1px solid var(--line);border-radius:8px}
+/* all text pink */
+:root{--tx:#ff9ad0;--mu:#ffb3dc}
+body,input,textarea,button,pre,p,li,span,div{color:#ff9ad0}
+h1,h2,.intro b,.tl b,.nm{color:#ff6fb5}
+.sub,.tag,.st,.sf,.cline,.tl small,footer small,label{color:#ffb3dc}
+a{color:#ff8fc7}
+::placeholder{color:#c77aa3}
+button.p{background:linear-gradient(90deg,#3a0f6b,#8a2fb0);border-color:#ff4fa3;color:#ffe0f1;text-shadow:none}
+.lang button.on{color:#031030}
+.credit,footer b.cr{background-image:linear-gradient(90deg,#ff4fa3,#ffe0f1,#ff4fa3)}
+.wa,.wa span{color:#fff}
+</style></head><body>
+<canvas id="rain"></canvas>
+<div class="w">
+<div class="logo"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#5cc8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8.500l2.500 2L7 12.500M12 12.500h4M8 20h8M12 16v4"/></svg></div>
+<div class="nt hide" id="nt"></div>
+<header>
+ <h1 class="ty pk" data-i="title"></h1>
+ <span class="lang"><button id="l-en" onclick="setL('en')">EN</button> <button id="l-bn" onclick="setL('bn')">বাং</button></span>
+ <button onclick="op('mAbout')" data-i="about"></button>
+ <button id="out" class="hide" onclick="logout()" data-i="logout"></button>
+</header>
+<div class="cline">⚡ <span class="credit"></span></div>
+<div class="cline" id="cnt"></div>
+
+<section id="login" class="card">
+ <div class="intro"><b class="ty" data-i="wi"></b><p class="ty" data-i="l1"></p><p class="ty" data-i="l2"></p><p class="ty" data-i="l3"></p></div>
+ <h2 class="ty" data-i="loginT"></h2>
+ <p class="sub" data-i="loginS"></p>
+ <label data-i="tok"></label>
+ <input id="tk" type="password" autocomplete="off" data-p="tokph">
+ <p><a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=bot-host" data-i="mk"></a></p>
+ <button class="p" onclick="login()" data-i="go"></button>
+ <p class="sub" style="margin:12px 0 0;font-size:13px" data-i="priv"></p>
+</section>
+
+<section id="app" class="hide">
+ <div class="card">
+  <h2><span data-i="hi"></span> <span id="un"></span></h2>
+  <div class="tools" style="margin:0 0 8px"><button onclick="fork()">⑂ <span data-i="fk"></span></button><button onclick="logout()">⎋ <span data-i="logout"></span></button></div>
+  <input id="q" oninput="draw()" data-p="search">
+  <div id="list" style="margin-top:8px"></div>
+  <p class="sub" style="margin:10px 0 0;font-size:13px" data-i="pub"></p>
+ </div>
+</section>
+
+<footer>
+ <img class="me" src="data:image/jpeg;base64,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" alt="MR JUWEL">
+ <small data-i="crafted"></small>
+ <b class="cr">乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐</b>
+ <a class="wa" target="_blank" rel="noopener" href="https://wa.me/8801943488192?text=Hello%2C%20I%20need%20help%20with%20Bot%20Host"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#18c36b" d="M12 5.500a6.500 6.500 0 0 0-5.600 9.800L5.500 18.500l3.300-.9A6.500 6.500 0 1 0 12 5.500zm3.300 8.800c-.2.500-.9.800-1.300.8-.9 0-2.400-.700-3.500-2-1.100-1.300-1.200-2.200-1.200-2.600 0-.5.300-1 .700-1.200h.5c.2 0 .3.100.4.300l.5 1.200-.3.500-.3.300c.4.800 1 1.300 1.800 1.700l.5-.6c.1-.2.300-.2.500-.1l1.200.6c.2.100.2.300.1.400z"/></svg><span><span data-i="help"></span><br>01943488192</span></a>
+</footer>
+</div>
+
+<div class="m" id="mRun"><div class="card">
+ <h2><span data-i="runT"></span> <span id="rn"></span></h2>
+ <label data-i="aps"></label>
+ <textarea id="aps" spellcheck="false" placeholder='[{"key":"c_user",...}]'></textarea>
+ <label data-i="cfg"></label>
+ <textarea id="cfg" spellcheck="false" placeholder="{ ... }"></textarea>
+ <p class="sub" style="font-size:13px;margin:8px 0 0" data-i="sec"></p>
+ <div style="margin-top:12px;display:flex;gap:8px"><button class="p" id="go2" onclick="start()" data-i="start"></button><button onclick="cl('mRun')" data-i="close"></button></div>
+ <pre id="log" class="hide"></pre>
+ <p class="sf"><span class="credit"></span></p>
+</div></div>
+
+<div class="m" id="mAbout"><div class="card">
+ <h2 data-i="about"></h2>
+ <div id="ab"></div>
+ <p class="sf"><span class="credit"></span></p>
+ <button onclick="cl('mAbout')" data-i="close"></button>
+</div></div>
+
+<div class="m" id="mApp"><div class="card"><h2><span data-i="ap"></span>: <span id="ar"></span></h2>
+ <textarea id="na" spellcheck="false" placeholder='[{"key":"c_user",...}]'></textarea>
+ <div style="margin-top:12px;display:flex;gap:8px"><button class="p" onclick="updApp()" data-i="save"></button><button onclick="cl('mApp')" data-i="close"></button></div></div></div>
+<div class="m" id="mSch"><div class="card"><h2 data-i="schT"></h2>
+ <label data-i="from"></label><input id="sf" type="number" min="0" max="23"><label data-i="to"></label><input id="su" type="number" min="0" max="23">
+ <div style="margin-top:12px;display:flex;gap:8px"><button class="p" onclick="sch()" data-i="save"></button><button onclick="sch(1)" data-i="clr"></button><button onclick="cl('mSch')" data-i="close"></button></div></div></div>
+<script>
+window.ty=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.ty').forEach((e,n)=>{clearInterval(e._k);const s=e.textContent;e.textContent='';let i=0;e._k=setTimeout(()=>{e._k=setInterval(()=>{e.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(e._k)},24)},n*280)})};
+(()=>{const c=document.getElementById('rain'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const G='{}[]()<>;=#/|0123456789アイウエオカキクケコ',S=16;let W,H,col;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;col=Array(Math.ceil(W/S)).fill(0).map(()=>Math.random()*H/S)}
+rs();addEventListener('resize',rs);
+setInterval(()=>{x.fillStyle='rgba(2,8,23,.14)';x.fillRect(0,0,W,H);x.font=S+'px monospace';
+col.forEach((y,i)=>{x.fillStyle=Math.random()>.96?'#9be3ff':'#1f6fe0';x.fillText(G[Math.random()*G.length|0],i*S,y*S);col[i]=y*S>H&&Math.random()>.975?0:y+1})},70)})();
+</script>
+<script>
+const D={en:{
+title:"BD BOT TEAM RUN WEB",users:"Bots",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
+loginT:"Run your Messenger bot for free",loginS:"Log in with GitHub, pick your bot repo and press Run. Your bot runs inside your own GitHub account.",
+tok:"GitHub token",tokph:"Paste token (ghp_… or github_pat_…)",mk:"Create token ↗ (repo + workflow)",go:"Log in",
+priv:"Your token is saved only in this browser. It is sent only to api.github.com.",
+hi:"Hi",search:"Search your repos…",pub:"Tip: keep the bot repo Public. Public repos get free Actions minutes.",
+run:"Run",stop:"Stop",status:"Status",logs:"Logs",pubt:"Public",privt:"Private",fork:"Fork",
+runT:"Run bot:",aps:"appstate (paste the JSON)",cfg:"config.json (optional, keep passwords out of the repo)",
+sec:"These are encrypted in your browser and saved as Secrets in your own repo. They never reach this site's owner.",
+start:"Start bot",loading:"Loading repos…",none:"No repos found.",
+crafted:"crafted by",help:"Help by Hosting",
+ok:"Done. The bot is starting. Check the Actions tab for logs.",stopped:"Stopped.",
+bad:"Bad appstate: paste the full JSON array.",nopkg:"Warning: package.json not found in this repo.",
+a:`<p>This site starts your Messenger bot on <b>GitHub Actions</b>, inside your own GitHub account. No server, no cost.</p>
+<ul><li>Your appstate and config are encrypted in your browser and saved as Secrets in your repo.</li><li>The site owner cannot see them.</li><li>Press Status for live uptime, RAM, ROM, CPU and ping (updates about every 30s).</li><li>Every 5h50m the bot hands over to a fresh run, with a short gap of seconds. Uptime is kept.</li></ul>
+<p><b>How to use</b></p><ol><li>Fork the bot to your GitHub (keep it Public).</li><li>Create a token with <i>repo</i> and <i>workflow</i> access and log in here.</li><li>Find your bot repo and press Run.</li><li>Paste your appstate and press Start bot.</li><li>Use Status to check, Stop to stop.</li></ol>
+<p><b>Note</b>: GitHub may not allow 24/7 bots on Actions. Use at your own risk.</p>`},
+bn:{
+title:"BD BOT TEAM RUN WEB",users:"বট",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
+loginT:"ফ্রিতে আপনার মেসেঞ্জার বট চালান",loginS:"GitHub দিয়ে লগইন করুন, বটের রিপো বেছে Run চাপুন। বট চলবে আপনার নিজের GitHub অ্যাকাউন্টে।",
+tok:"GitHub টোকেন",tokph:"টোকেন পেস্ট করুন (ghp_… বা github_pat_…)",mk:"টোকেন বানান ↗ (repo + workflow)",go:"লগইন",
+priv:"টোকেন শুধু এই ব্রাউজারে সেভ থাকে। এটা শুধু api.github.com-এ যায়।",
+hi:"হাই",search:"রিপো খুঁজুন…",pub:"টিপ: বটের রিপো Public রাখুন। Public রিপোতে Actions ফ্রি।",
+run:"রান",stop:"স্টপ",status:"স্ট্যাটাস",logs:"লগ",pubt:"পাবলিক",privt:"প্রাইভেট",fork:"ফর্ক",
+runT:"বট চালান:",aps:"appstate (পুরো JSON পেস্ট করুন)",cfg:"config.json (ঐচ্ছিক, পাসওয়ার্ড রিপোতে রাখবেন না)",
+sec:"এগুলো আপনার ব্রাউজারেই এনক্রিপ্ট হয়ে আপনার নিজের রিপোর Secrets-এ সেভ হয়। সাইটের মালিকের কাছে যায় না।",
+start:"বট চালু করুন",loading:"রিপো আনা হচ্ছে…",none:"কোনো রিপো পাওয়া যায়নি।",
+crafted:"তৈরি করেছেন",help:"হোস্টিং সাহায্য",
+ok:"হয়ে গেছে। বট চালু হচ্ছে। লগ দেখতে Actions ট্যাব দেখুন।",stopped:"বন্ধ করা হয়েছে।",
+bad:"appstate ঠিক নেই: পুরো JSON অ্যারে পেস্ট করুন।",nopkg:"সতর্কতা: এই রিপোতে package.json নেই।",
+a:`<p>এই সাইট আপনার মেসেঞ্জার বট <b>GitHub Actions</b>-এ চালু করে, আপনার নিজের GitHub অ্যাকাউন্টে। সার্ভার লাগে না, খরচ নেই।</p>
+<ul><li>appstate আর config আপনার ব্রাউজারে এনক্রিপ্ট হয়ে রিপোর Secrets-এ সেভ হয়।</li><li>সাইটের মালিক এগুলো দেখতে পায় না।</li><li>স্ট্যাটাস চাপলে লাইভ আপটাইম, র‍্যাম, রম, CPU ও পিং দেখা যাবে (প্রায় প্রতি ৩০ সেকেন্ডে আপডেট)।</li><li>প্রতি ৫ ঘণ্টা ৫০ মিনিটে বট নতুন রানে হ্যান্ডওভার করে, কয়েক সেকেন্ডের বিরতি থাকে। আপটাইম ধরে রাখা হয়।</li></ul>
+<p><b>কীভাবে ব্যবহার করবেন</b></p><ol><li>বট আপনার GitHub-এ ফর্ক করুন (Public রাখুন)।</li><li><i>repo</i> আর <i>workflow</i> অনুমতিসহ টোকেন বানিয়ে এখানে লগইন করুন।</li><li>বটের রিপো খুঁজে Run চাপুন।</li><li>appstate পেস্ট করে "বট চালু করুন" চাপুন।</li><li>স্ট্যাটাসে দেখুন, বন্ধ করতে স্টপ চাপুন।</li></ol>
+<p><b>সতর্কতা</b>: GitHub Actions-এ ২৪ ঘণ্টা বট চালানো GitHub-এর নিয়মে অনুমোদিত নাও হতে পারে। নিজের ঝুঁকিতে ব্যবহার করুন।</p>`}};
+const $=s=>document.querySelector(s);
+let L=localStorage.lang||'en',T=localStorage.tok||'',R=[],cur=null;
+const t=k=>D[L][k]||k;
+function tr(){document.documentElement.lang=L==='bn'?'bn':'en';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ $('#ab').innerHTML=t('a');$('#l-en').classList.toggle('on',L==='en');$('#l-bn').classList.toggle('on',L==='bn');draw();ty();notice()}
+function setL(x){L=x;localStorage.lang=x;tr()}
+const op=i=>$('#'+i).classList.add('on'),cl=i=>$('#'+i).classList.remove('on');
+function say(m){const l=$('#log');l.classList.remove('hide');l.textContent+=m+'\n';l.scrollTop=1e9}
+async function api(p,o={}){const r=await fetch('https://api.github.com'+p,{method:o.method||'GET',body:o.body?JSON.stringify(o.body):undefined,
+ headers:{Authorization:'Bearer '+T,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+ if(!r.ok&&!o.soft){const e=await r.json().catch(()=>({}));throw new Error(r.status+' '+(e.message||''))}return r}
+async function login(){T=$('#tk').value.trim();if(!T)return;
+ try{const u=await(await api('/user')).json();localStorage.tok=T;$('#un').textContent=u.login;enter()}catch(e){alert(e.message)}}
+function logout(){localStorage.removeItem('tok');T='';location.reload()}
+async function enter(){$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#out').classList.remove('hide');
+ if(!$('#un').textContent){try{$('#un').textContent=(await(await api('/user')).json()).login}catch(e){return logout()}}
+ $('#list').textContent=t('loading');R=[];
+ for(let p=1;p<=3;p++){const a=await(await api('/user/repos?per_page=100&sort=updated&affiliation=owner&page='+p)).json();R=R.concat(a);if(a.length<100)break}
+ draw()}
+function draw(){const q=($('#q').value||'').toLowerCase(),b=$('#list');if(!R.length&&!$('#app').classList.contains('hide')&&b.textContent===t('loading'))return;
+ const f=R.filter(r=>r.name.toLowerCase().includes(q));b.innerHTML='';
+ if(!f.length){b.textContent=t('none');return}
+ f.forEach(r=>{const d=document.createElement('div');d.className='row';
+  d.innerHTML='<div class="nm"></div><button class="p"></button><button class="d"></button><button></button><div class="st"></div>';
+  const n=d.children[0];n.textContent=r.name;
+  const g=document.createElement('span');g.className='tag';g.textContent=r.private?t('privt'):t('pubt');n.append(g);
+  if(r.fork){const k=document.createElement('span');k.className='tag';k.textContent=t('fork');n.append(k)}
+  const[bR,bS,bT]=[d.children[1],d.children[2],d.children[3]],st=d.children[4];
+  bR.textContent='▶ '+t('run');bS.textContent='■ '+t('stop');bT.textContent=t('status');
+  bR.onclick=()=>{cur=r;$('#rn').textContent=r.full_name;$('#log').textContent='';$('#log').classList.add('hide');$('#go2').disabled=false;op('mRun')};
+  bS.onclick=()=>stop(r,st);bT.onclick=()=>tog(r,st);EL[r.full_name]=st;if(P[r.full_name]&&P[r.full_name].open)mount(r,st);$('#list').append(d)})}
+const CR='乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐',P={},ST={},EL={};
+const fmt=s=>{s=Math.max(0,s|0);return[s/3600|0,s/60%60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')};
+function tog(r,el){const p=P[r.full_name]=P[r.full_name]||{r};p.open=!p.open;if(p.open){mount(r,el);poll(r)}else el.innerHTML=''}
+function mount(r,el){ST[r.full_name]=el;const L=[['state','sState'],['up','sUp'],['ram','sRam'],['bm','sBm'],['rom','sRom'],['cpu','sCpu'],['ping','sPing']],p=P[r.full_name];
+ el.innerHTML='<div class="sg">'+L.map(([k,l])=>'<div class="tl"><small>'+t(l)+'</small><b data-k="'+k+'">—</b>'+(['ram','bm','rom','cpu','ping'].includes(k)?'<i class="bar"><u data-b="'+k+'"></u></i>':'')+'</div>').join('')+'</div>'+
+ '<svg class="gr" data-k="gr" viewBox="0 0 120 30" preserveAspectRatio="none"></svg><div class="sf"><span style="color:#2aa9ff">RAM</span> <span style="color:#ff4fa3">CPU</span></div>'+
+ '<div class="tools">'+['rs','ap','sc','sy','lg'].map(a=>'<button data-a="'+a+'">'+t(a)+'</button>').join('')+'</div><pre data-k="lg" class="'+(p.logOpen?'':'hide')+'"></pre>'+
+ '<div class="sf"><span data-k="msg"></span> <a target="_blank" rel="noopener" href="https://github.com/'+r.full_name+'/actions">'+t('logs')+' ↗</a> · <span class="credit"></span></div>';
+ el.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a)act(a,r,el)};
+ el.querySelector('.credit').textContent=CR;paint(r.full_name)}
+function graph(el,p){const s=el.querySelector('[data-k=gr]');if(!s||!p.h||p.h.length<2)return;const pl=i=>p.h.map((v,n)=>(n*120/(p.h.length-1)).toFixed(1)+','+(30-Math.min(1,v[i])*29).toFixed(1)).join(' ');
+ s.innerHTML='<polyline fill="none" stroke="#2aa9ff" stroke-width="1.2" points="'+pl(0)+'"/><polyline fill="none" stroke="#ff4fa3" stroke-width="1.2" points="'+pl(1)+'"/>'}
+async function rlog(r,p){const x=await api('/repos/'+r.full_name+'/contents/log.txt?ref=bot-stats&t='+Date.now(),{soft:1});if(x.status!==200)return;const b=atob((await x.json()).content.replace(/\s/g,''));let s;try{s=decodeURIComponent(escape(b))}catch(e){s=b}
+ const e=ST[r.full_name]&&ST[r.full_name].querySelector('[data-k=lg]');if(e){e.textContent=s;e.scrollTop=1e9}}
+async function dispatch(r){let ok=0;for(let i=0;i<6&&!ok;i++){await new Promise(z=>setTimeout(z,i?3000:1500));ok=(await api('/repos/'+r.full_name+'/actions/workflows/bot.yml/dispatches',{method:'POST',body:{ref:r.default_branch,inputs:{handover:'no'}},soft:1})).status===204}return ok}
+async function cancelAll(r){for(const s of['in_progress','queued']){const j=await(await api('/repos/'+r.full_name+'/actions/runs?status='+s+'&per_page=10',{soft:1})).json();for(const x of j.workflow_runs||[])await api('/repos/'+r.full_name+'/actions/runs/'+x.id+'/cancel',{method:'POST',soft:1})}}
+async function restart(r){await setVar(r,'1');await cancelAll(r);
+ for(let i=0;i<20;i++){const j=await(await api('/repos/'+r.full_name+'/actions/runs?status=in_progress&per_page=1',{soft:1})).json();if(!(j.workflow_runs||[]).length)break;await new Promise(z=>setTimeout(z,3000))}
+ const p=P[r.full_name]=P[r.full_name]||{r};delete p.frozen;p.launch=Date.now()/1000;p.d=null;p.h=[];p.open=true;if(EL[r.full_name])mount(r,EL[r.full_name]);return dispatch(r)}
+async function act(a,r,el){const p=P[r.full_name],n=m=>{const e=el.querySelector('[data-k=msg]');if(e)e.textContent=m};
+ try{if(a==='lg'){p.logOpen=!p.logOpen;el.querySelector('[data-k=lg]').classList.toggle('hide',!p.logOpen);if(p.logOpen)rlog(r,p)}
+ else if(a==='rs'){n('…');await restart(r);n(t('done'))}
+ else if(a==='sy'){const x=await api('/repos/'+r.full_name+'/merge-upstream',{method:'POST',body:{branch:r.default_branch},soft:1});n((await x.json()).message||t('done'))}
+ else if(a==='ap'){cur=r;$('#ar').textContent=r.full_name;op('mApp')}
+ else if(a==='sc'){cur=r;op('mSch')}}catch(e){n(e.message)}}
+async function updApp(){const r=cur,aps=$('#na').value.trim();try{if(!Array.isArray(JSON.parse(aps)))throw 0}catch(e){return alert(t('bad'))}
+ try{await sodium_load();const pk=await(await api('/repos/'+r.full_name+'/actions/secrets/public-key')).json();await putSecret(r,pk,'APPSTATE',aps);
+  const c=await(await api('/repos/'+r.full_name+'/actions/caches?key=state-',{soft:1})).json();for(const x of c.actions_caches||[])await api('/repos/'+r.full_name+'/actions/caches/'+x.id,{method:'DELETE',soft:1});
+  $('#na').value='';cl('mApp');await restart(r)}catch(e){alert(e.message)}}
+async function sch(clear){const r=cur,f=$('#sf').value,u=$('#su').value;
+ try{if(clear){for(const n of['OFF_FROM','OFF_TO'])await api('/repos/'+r.full_name+'/actions/variables/'+n,{method:'DELETE',soft:1})}
+ else{if(f===''||u===''||+f<0||+f>23||+u<0||+u>23)return alert('0-23');await setVar(r,f,'OFF_FROM');await setVar(r,u,'OFF_TO')}cl('mSch');alert(t('done'))}catch(e){alert(e.message)}}
+const SRC='JUWEL-CHAT-BOT/BD-BOT-TEAM',TOPIC='bd-bot-team-run-web';
+async function fork(){try{await api('/repos/'+SRC+'/forks',{method:'POST',body:{default_branch_only:true}});alert(t('done'));setTimeout(enter,6000)}catch(e){alert(e.message)}}
+async function notice(){try{const j=await(await fetch('notice.json?t='+Date.now())).json(),m=j[L]||j.en||'',e=$('#nt');e.textContent=m;e.classList.toggle('hide',!m)}catch(e){}}
+async function count(){try{const j=await(await fetch('https://api.github.com/search/repositories?q=topic:'+TOPIC+'+fork:true&per_page=60')).json();let run=0;
+ await Promise.all((j.items||[]).map(async r=>{try{const d=await(await fetch('https://raw.githubusercontent.com/'+r.full_name+'/bot-stats/stats.json?t='+Date.now())).json();if(d.running&&Date.now()/1000-d.ts<150)run++}catch(e){}}));
+ $('#cnt').textContent='👥 '+t('users')+': '+(j.total_count||0)+' · 🟢 '+t('runN')+': '+run}catch(e){}}
+function paint(f){const el=ST[f],p=P[f];if(!el||!p||!p.open||!el.isConnected)return;const d=p.d,q=k=>el.querySelector('[data-k='+k+']');
+ const set=(k,v,x)=>{q(k).textContent=v;const u=el.querySelector('[data-b='+k+']');if(u)u.style.width=Math.min(100,Math.max(0,x*100))+'%'};
+ const now=Date.now()/1000,ok=d&&(!p.launch||d.startedAt>=p.launch-120);let s='nodata',up=0;
+ if(p.frozen!=null){s='off';up=p.frozen}
+ else if(!ok)s=p.launch?'boot':'nodata';
+ else{const live=d.running&&now-p.seen<100;s=live?'on':'off';up=d.ts-d.startedAt+(live?now-p.seen:0)}
+ p.up=up;const c=q('state');c.textContent=t(s);c.style.color=s==='on'?'#2fd27c':s==='off'?'#ff5b6b':'#8da1d4';q('up').textContent=fmt(up);
+ if(ok){set('ram',d.ramUsed+' / '+d.ramTotal+' MB',d.ramUsed/d.ramTotal);set('bm',d.botMem+' MB',d.botMem/d.ramTotal);
+  set('rom',(d.diskUsed/1024).toFixed(1)+' / '+(d.diskTotal/1024).toFixed(1)+' GB',d.diskUsed/d.diskTotal);
+  set('cpu',d.cpu+'% · '+d.cores+' cores',d.cpu/100);set('ping',d.ping+' ms',d.ping/500);graph(el,p)}}
+async function poll(r){const p=P[r.full_name];if(!p)return;try{const x=await api('/repos/'+r.full_name+'/contents/stats.json?ref=bot-stats&t='+Date.now(),{soft:1});
+ if(x.status===200){const j=JSON.parse(atob((await x.json()).content.replace(/\s/g,'')));if(!p.d||p.d.ts!==j.ts){p.seen=Date.now()/1000;(p.h=p.h||[]).push([j.ramUsed/j.ramTotal,j.cpu/100]);if(p.h.length>60)p.h.shift()}p.d=j}if(p.logOpen)await rlog(r,p)}catch(e){}paint(r.full_name)}
+setInterval(()=>{for(const f in P)if(P[f].open)poll(P[f].r)},10000);setInterval(()=>{for(const f in P)paint(f)},1000);
+async function setVar(r,v,n='BOT_ENABLED'){const p='/repos/'+r.full_name+'/actions/variables';
+ const x=await api(p+'/'+n,{method:'PATCH',body:{name:n,value:v},soft:1});
+ if(x.status===404)await api(p,{method:'POST',body:{name:n,value:v},soft:1})}
+async function stop(r,el){try{await setVar(r,'0');
+ for(const s of['in_progress','queued']){const j=await(await api('/repos/'+r.full_name+'/actions/runs?status='+s+'&per_page=10',{soft:1})).json();
+  for(const x of j.workflow_runs||[])await api('/repos/'+r.full_name+'/actions/runs/'+x.id+'/cancel',{method:'POST',soft:1})}
+ const p=P[r.full_name]||(P[r.full_name]={r});p.frozen=p.up||0;p.open=true;mount(r,el)}catch(e){el.textContent=e.message}}
+let SO;function sodium_load(){return SO||(SO=new Promise((ok,no)=>{const u=['https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.13/dist/browsers/sodium.js','https://cdnjs.cloudflare.com/ajax/libs/libsodium-wrappers/0.7.13/sodium.min.js'];let i=0;
+ (function n(){const s=document.createElement('script');s.src=u[i];s.onload=async()=>{await sodium.ready;ok()};s.onerror=()=>{++i<u.length?n():no(new Error('libsodium load failed'))};document.head.append(s)})()}))}
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function putSecret(r,pk,name,val){const k=sodium.from_base64(pk.key,sodium.base64_variants.ORIGINAL);
+ const e=sodium.to_base64(sodium.crypto_box_seal(val,k),sodium.base64_variants.ORIGINAL);
+ await api('/repos/'+r.full_name+'/actions/secrets/'+name,{method:'PUT',body:{encrypted_value:e,key_id:pk.key_id}})}
+async function start(){const r=cur,full=r.full_name;let aps=$('#aps').value.trim(),cfg=$('#cfg').value.trim();
+ try{const a=JSON.parse(aps);if(!Array.isArray(a)||!a.length)throw 0}catch(e){return alert(t('bad'))}
+ if(cfg){try{JSON.parse(cfg)}catch(e){return alert('config.json: invalid JSON')}}
+ $('#go2').disabled=true;
+ try{const inf=await(await api('/repos/'+full)).json();if(!(inf.parent&&inf.parent.full_name===SRC)&&!confirm(t('forkWarn')))throw new Error('cancelled');say('1/6 libsodium…');await sodium_load();
+  say('2/6 Actions…');await api('/repos/'+full+'/actions/permissions',{method:'PUT',body:{enabled:true,allowed_actions:'all'},soft:1});
+  const pkg=await api('/repos/'+full+'/contents/package.json',{soft:1});if(pkg.status===404)say(t('nopkg'));
+  say('3/6 Secrets…');const pk=await(await api('/repos/'+full+'/actions/secrets/public-key')).json();
+  await putSecret(r,pk,'APPSTATE',aps);
+  const has=await api('/repos/'+full+'/actions/secrets/STATE_KEY',{soft:1});
+  if(has.status===404){const a=new Uint8Array(32);crypto.getRandomValues(a);await putSecret(r,pk,'STATE_KEY',btoa(String.fromCharCode(...a)))}
+  if(cfg)await putSecret(r,pk,'CONFIG_B64',b64(cfg));
+  say('4/6 Workflow…');const y=await fetch('bot.yml');if(!y.ok)throw new Error('bot.yml not found next to index.html');
+  const path='/repos/'+full+'/contents/.github/workflows/bot.yml',old=await(await api(path+'?ref='+r.default_branch,{soft:1})).json();
+  await api(path,{method:'PUT',body:{message:'Add bot workflow',content:b64(await y.text()),branch:r.default_branch,sha:old.sha}});
+  say('5/6 Switch on…');await setVar(r,'1');{const tp=await(await api('/repos/'+full+'/topics')).json();await api('/repos/'+full+'/topics',{method:'PUT',body:{names:[...new Set([...(tp.names||[]),TOPIC])]},soft:1})}
+  say('6/6 Start…');let done=0;
+  for(let i=0;i<6&&!done;i++){await new Promise(z=>setTimeout(z,i?3000:1500));
+   const x=await api('/repos/'+full+'/actions/workflows/bot.yml/dispatches',{method:'POST',body:{ref:r.default_branch,inputs:{handover:'no'}},soft:1});done=x.status===204}
+  say(done?t('ok'):'Dispatch failed: open the Actions tab and press Run workflow.');
+  if(done){const p=P[full]||(P[full]={r});delete p.frozen;p.launch=Date.now()/1000;p.d=null;p.open=true;if(EL[full])mount(r,EL[full])}
+  $('#aps').value='';$('#cfg').value=''}
+ catch(e){say('✖ '+e.message);$('#go2').disabled=false}}
+document.querySelectorAll('.credit').forEach(e=>e.textContent=CR);
+tr();if(T)enter();
+count();setInterval(count,60000);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
