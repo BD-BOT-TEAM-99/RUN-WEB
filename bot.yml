@@ -1,0 +1,199 @@
+name: bot
+
+# 24/7 runner with ~10s handover every 5h50m.
+# Secrets needed (repo Settings > Secrets > Actions):
+#   APPSTATE   - appstate.json content (required)
+#   STATE_KEY  - any long random text; encrypts saved state (required)
+#   CONFIG_B64 - base64 of config.json (optional; never commit config with passwords)
+# Variable: BOT_ENABLED = 0 stops the safety-net restart (optional)
+
+on:
+  workflow_dispatch:
+    inputs:
+      handover:
+        description: "yes = started by the previous run"
+        default: "no"
+  schedule:
+    - cron: "*/30 * * * *" # safety net: starts a run only if none is active
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        run: |
+          if [ "${{ vars.BOT_ENABLED }}" = "0" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # scheduled off-time (Dhaka hours); a manual Run ignores it
+          F="${{ vars.OFF_FROM }}"; U="${{ vars.OFF_TO }}"; H=$((10#$(TZ=Asia/Dhaka date +%H)))
+          if [ -n "$F" ] && [ -n "$U" ] && { [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.handover }}" != "no" ]; }; then
+            if [ "$F" -le "$U" ]; then [ "$H" -ge "$F" ] && [ "$H" -lt "$U" ] && inw=1 || inw=0
+            else [ "$H" -ge "$F" ] || [ "$H" -lt "$U" ] && inw=1 || inw=0; fi
+            if [ "$inw" = "1" ]; then echo "Off time"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          others=$(gh run list -R "$GITHUB_REPOSITORY" -w bot.yml -L 30 --json databaseId,status \
+            --jq "[.[] | select(.status==\"in_progress\" or .status==\"queued\" or .status==\"waiting\" or .status==\"pending\") | select(.databaseId != $GITHUB_RUN_ID)] | length")
+          if [ "${{ inputs.handover }}" != "yes" ] && [ "$others" != "0" ]; then
+            echo "Bot already running, skipping."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      actions: write
+      contents: write
+    env:
+      UPTIME_DIR: ${{ github.workspace }}/.state
+      OFF_FROM: ${{ vars.OFF_FROM }}
+      OFF_TO: ${{ vars.OFF_TO }}
+      MANUAL: ${{ (github.event_name == 'workflow_dispatch' && inputs.handover == 'no') && '1' || '' }}
+      STATE_KEY: ${{ secrets.STATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # ---- pre-warm: install everything BEFORE waiting for the old run ----
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('package.json') }}
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check secrets
+        run: |
+          [ -n "${{ secrets.APPSTATE }}" ] || { echo "::error::APPSTATE secret missing"; exit 1; }
+          [ -n "$STATE_KEY" ] || { echo "::error::STATE_KEY secret missing"; exit 1; }
+
+      # ---- wait until the older run has fully finished (it saves state first) ----
+      - name: Wait for previous run
+        run: |
+          for i in $(seq 1 900); do
+            older=$(gh run list -R "$GITHUB_REPOSITORY" -w bot.yml -L 30 --json databaseId,status \
+              --jq "[.[] | select(.status==\"in_progress\" or .status==\"queued\" or .status==\"waiting\" or .status==\"pending\") | select(.databaseId < $GITHUB_RUN_ID)] | length")
+            [ "$older" = "0" ] && break
+            sleep 2
+          done
+          [ "$older" = "0" ] || { echo "::error::previous run did not finish"; exit 1; }
+
+      - name: Restore saved state
+        uses: actions/cache/restore@v4
+        with:
+          path: state.enc
+          key: state-restore-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Prepare files
+        env:
+          APPSTATE: ${{ secrets.APPSTATE }}
+          CONFIG_B64: ${{ secrets.CONFIG_B64 }}
+        run: |
+          mkdir -p .state
+          if [ -f state.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:STATE_KEY -in state.enc | tar xz || echo "state restore skipped"
+          fi
+          # newest cookies win: saved state first, else the secret
+          if [ -s .state/appstate.json ]; then cp .state/appstate.json appstate.json
+          else printf '%s' "$APPSTATE" > appstate.json; fi
+          [ -n "$CONFIG_B64" ] && printf '%s' "$CONFIG_B64" | base64 -d > config.json || true
+
+      - name: Run bot
+        run: |
+          now(){ date +%s; }
+          touch /tmp/log.txt
+          inwin(){ [ -n "$OFF_FROM" ] && [ -n "$OFF_TO" ] || return 1; local H; H=$((10#$(TZ=Asia/Dhaka date +%H)))
+            if [ "$OFF_FROM" -le "$OFF_TO" ]; then [ "$H" -ge "$OFF_FROM" ] && [ "$H" -lt "$OFF_TO" ]; else [ "$H" -ge "$OFF_FROM" ] || [ "$H" -lt "$OFF_TO" ]; fi; }
+          NOW=$(now); STARTED=$NOW; mkdir -p .state
+          # uptime keeps counting across handovers; a manual Run starts it fresh
+          if [ "${{ inputs.handover }}" != "no" ] && [ -s .state/uptime ]; then
+            read -r S L < .state/uptime
+            if [ $((NOW-L)) -lt 600 ]; then STARTED=$S; fi
+          fi
+          prev=$(awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8, $5}' /proc/stat)
+          beat(){
+            local T cur CPU MT MU DT DU BM PING
+            T=$(now); echo "$STARTED $T" > .state/uptime
+            tail -n 40 bot.log 2>/dev/null | sed -E 's/[A-Za-z0-9%_.-]{24,}/•••/g; s/[0-9]{9,}/•••/g; s/(c_user|xs|fr|datr)=[^;[:space:]]*/\1=•••/g' > /tmp/log.txt || true
+            cur=$(awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8, $5}' /proc/stat)
+            CPU=$(echo "$prev $cur" | awk '{dt=$3-$1; di=$4-$2; printf "%d", (dt>0)?(dt-di)*100/dt:0}'); prev=$cur
+            read -r MT MU <<< "$(free -m | awk '/Mem:/{print $2, $3}')"
+            read -r DT DU <<< "$(df -m / | awk 'NR==2{print $2, $3}')"
+            BM=$(ps -C node -o rss= | awk '{s+=$1} END{printf "%d", s/1024}') || BM=0
+            PING=$(curl -o /dev/null -s -m 5 -w '%{time_connect}' https://www.facebook.com | awk '{printf "%d", $1*1000}') || PING=0
+            printf '{"ts":%s,"startedAt":%s,"running":true,"run":%s,"cpu":%s,"cores":%s,"ramTotal":%s,"ramUsed":%s,"botMem":%s,"diskTotal":%s,"diskUsed":%s,"ping":%s}\n' \
+              "$T" "$STARTED" "$GITHUB_RUN_NUMBER" "${CPU:-0}" "$(nproc)" "$MT" "$MU" "${BM:-0}" "$DT" "$DU" "${PING:-0}" > /tmp/stats.json
+            ( rm -rf /tmp/st && mkdir /tmp/st && cd /tmp/st && git init -q -b bot-stats \
+              && git config user.name bot && git config user.email bot@users.noreply.github.com \
+              && cp /tmp/stats.json /tmp/log.txt . && git add stats.json && git commit -q -m stats \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bot-stats ) >/dev/null 2>&1 || true
+          }
+          node guardian/start.js >> bot.log 2>&1 &   # not printed: public Actions logs stay clean
+          BOT=$!
+          START=$(now); sent=0; lb=-30
+          while kill -0 "$BOT" 2>/dev/null; do
+            T=$(( $(now) - START ))
+            if [ $((T-lb)) -ge 30 ]; then beat; lb=$T
+              if [ -z "$MANUAL" ] && inwin; then
+                echo "Scheduled off time"; echo "SCHED_STOP=1" >> "$GITHUB_ENV"; sent=1
+                kill -TERM "$BOT"; for i in $(seq 1 25); do kill -0 "$BOT" 2>/dev/null || break; sleep 1; done
+                kill -KILL "$BOT" 2>/dev/null || true; break
+              fi
+            fi
+            if [ "$sent" = "0" ] && [ "$T" -ge 19800 ]; then
+              gh workflow run bot.yml -R "$GITHUB_REPOSITORY" -f handover=yes && sent=1
+            fi
+            if [ "$T" -ge 21000 ]; then
+              echo "Handover: stopping bot"
+              kill -TERM "$BOT"
+              for i in $(seq 1 25); do kill -0 "$BOT" 2>/dev/null || break; sleep 1; done
+              kill -KILL "$BOT" 2>/dev/null || true
+              break
+            fi
+            sleep 5
+          done
+          # bot died early (crash): ask for a fresh run after a short pause
+          if [ "$sent" = "0" ] && [ "$(( $(now) - START ))" -lt 21000 ]; then
+            sleep 60
+            gh workflow run bot.yml -R "$GITHUB_REPOSITORY" -f handover=yes
+          fi
+
+      - name: Mark stopped
+        if: ${{ cancelled() || env.SCHED_STOP == '1' }}
+        run: |
+          [ -f /tmp/stats.json ] || exit 0
+          touch /tmp/log.txt
+          sed -i "s/\"running\":true/\"running\":false/; s/\"ts\":[0-9]*/\"ts\":$(date +%s)/" /tmp/stats.json
+          ( rm -rf /tmp/st && mkdir /tmp/st && cd /tmp/st && git init -q -b bot-stats \
+            && git config user.name bot && git config user.email bot@users.noreply.github.com \
+            && cp /tmp/stats.json /tmp/log.txt . && git add stats.json && git commit -q -m stats \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bot-stats ) >/dev/null 2>&1 || true
+
+      - name: Save state (encrypted)
+        if: always()
+        run: |
+          mkdir -p .state
+          [ -s appstate.json ] && cp appstate.json .state/appstate.json || true
+          tar cz .state | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:STATE_KEY -out state.enc
+
+      - name: Upload state cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.enc
+          key: state-${{ github.run_id }}
