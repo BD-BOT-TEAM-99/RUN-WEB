@@ -25,12 +25,19 @@ jobs:
     timeout-minutes: 3
     permissions:
       actions: read
+      contents: read
     outputs:
       go: ${{ steps.g.outputs.go }}
     steps:
       - id: g
         run: |
           if [ "${{ vars.BOT_ENABLED }}" = "0" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # after a failed start (bad cookie) wait for a manual Run instead of retrying
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if gh api "repos/$GITHUB_REPOSITORY/contents/stats.json?ref=bot-stats" --jq .content 2>/dev/null | base64 -d 2>/dev/null | grep -q '"error"'; then
+              echo "Last run failed; waiting for a manual Run"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           # scheduled off-time (Dhaka hours); a manual Run ignores it
           F="${{ vars.OFF_FROM }}"; U="${{ vars.OFF_TO }}"; H=$((10#$(TZ=Asia/Dhaka date +%H)))
           if [ -n "$F" ] && [ -n "$U" ] && { [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.handover }}" != "no" ]; }; then
@@ -171,18 +178,25 @@ jobs:
             fi
             sleep 5
           done
-          # bot died early (crash): ask for a fresh run after a short pause
-          if [ "$sent" = "0" ] && [ "$(( $(now) - START ))" -lt 21000 ]; then
+          UPT=$(( $(now) - START ))
+          if [ "$sent" = "0" ] && [ "$UPT" -lt 240 ]; then
+            # died right after start: most likely a bad / expired cookie. Do not restart in a loop.
+            ERR=crash; tail -n 80 bot.log 2>/dev/null | grep -qiE 'checkpoint|login|appstate|cookie|expired|session|auth' && ERR=cookie
+            echo "BOT_ERR=$ERR" >> "$GITHUB_ENV"
+            tail -n 40 bot.log 2>/dev/null | sed -E 's/[A-Za-z0-9%_.-]{24,}/•••/g; s/[0-9]{9,}/•••/g' > /tmp/log.txt || true
+            echo "Bot stopped early ($ERR); not restarting"
+          elif [ "$sent" = "0" ] && [ "$UPT" -lt 21000 ]; then
             sleep 60
             gh workflow run bot.yml -R "$GITHUB_REPOSITORY" -f handover=yes
           fi
 
       - name: Mark stopped
-        if: ${{ cancelled() || env.SCHED_STOP == '1' }}
+        if: ${{ cancelled() || env.SCHED_STOP == '1' || env.BOT_ERR != '' }}
         run: |
           [ -f /tmp/stats.json ] || exit 0
           touch /tmp/log.txt
-          sed -i "s/\"running\":true/\"running\":false/; s/\"ts\":[0-9]*/\"ts\":$(date +%s)/" /tmp/stats.json
+          E=""; [ -n "$BOT_ERR" ] && E=",\"error\":\"$BOT_ERR\""
+          sed -i "s/\"running\":true/\"running\":false$E/; s/\"ts\":[0-9]*/\"ts\":$(date +%s)/" /tmp/stats.json
           ( rm -rf /tmp/st && mkdir /tmp/st && cd /tmp/st && git init -q -b bot-stats \
             && git config user.name bot && git config user.email bot@users.noreply.github.com \
             && cp /tmp/stats.json /tmp/log.txt . && git add stats.json && git commit -q -m stats \
