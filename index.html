@@ -95,6 +95,37 @@ button.p{background:linear-gradient(90deg,#3a0f6b,#8a2fb0);border-color:#ff4fa3;
 .lang button.on{color:#031030}
 .credit,footer b.cr{background-image:linear-gradient(90deg,#ff4fa3,#ffe0f1,#ff4fa3)}
 .wa,.wa span{color:#fff}
+#rain{opacity:1}
+.w{background:#040d248c}
+.card{background:#06122dad}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:5px;margin:12px 0}
+.seg button{flex:1;border:0;background:linear-gradient(90deg,#39b4ff,#2347c9);color:#fff;border-radius:9px;padding:10px}
+.eye{display:flex;gap:8px}.eye input{flex:1}
+.pill{display:inline-block;border:1px solid #2aa9ff;background:linear-gradient(90deg,#2aa9ff,#2347c9);color:#ffe0f1;border-radius:99px;padding:8px 18px;text-decoration:none;margin:12px 0}
+button.p{background:linear-gradient(90deg,#1f3fb8,#2aa9ff);border-color:#2aa9ff;color:#ffe0f1;box-shadow:0 0 18px #2aa9ff66}
+.big{width:100%;padding:14px;font-size:17px;border-radius:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.steps div{border:1px dashed #1b4f9a;border-radius:12px;padding:10px 4px;text-align:center;font-size:12.5px}
+.steps i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:#2347c9;font-style:normal;color:#fff}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;border:2px solid #2aa9ff;float:right;margin-left:8px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#2aa9ff 0 70%,#0c1f47 0)}
+.ring b{width:76px;height:76px;border-radius:50%;background:#050f26;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-size:26px;color:#ff6fb5}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.st2{background:#06122dad;border:1px solid #1b4f9a;border-top:3px solid #2aa9ff;border-radius:12px;padding:10px}
+.st2 b{font-family:Orbitron,sans-serif;font-size:24px;color:#ff6fb5;display:block}
+.lh{display:flex;justify-content:space-between}.lh small{letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#ffb3dc}
+.lbar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin:8px 0}.lbar u{display:block}
+.chip{padding:4px 10px;border-radius:99px;font-size:13px;margin:2px}.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chip.on{border-color:#ff4fa3}
+.srch{display:flex;gap:8px;margin:12px 0}.srch input{flex:1}
+.tabs{display:flex;gap:6px;background:#050f26;border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:12px;overflow:auto}
+.tabs button{flex:1;border:0;background:transparent;white-space:nowrap}.tabs button.on{background:linear-gradient(90deg,#2aa9ff,#2347c9);color:#ffe0f1}
+.rc{background:#06122dc0;border:1px solid var(--line);border-left:4px solid #2aa9ff;border-radius:14px;padding:12px;margin-bottom:12px}.rc.pv{border-left-color:#5b4bff}
+.rt{display:flex;gap:12px;align-items:center}.ic{width:44px;height:44px;display:grid;place-items:center;background:#0d1c40;border-radius:12px;font-size:22px}
+.ri{min-width:0;flex:1}.meta{font-size:12.5px;color:#ffb3dc}.rb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* button text white */
+button,button.p,button.d,.lang button.on,.tabs button,.tabs button.on,.seg button,.pill,.chip,.tools button,.rb button{color:#fff;text-shadow:none}
+button span,.pill span,.chip span{color:#fff}
 </style></head><body>
 <canvas id="rain"></canvas>
 <div class="w">
@@ -106,28 +137,32 @@ button.p{background:linear-gradient(90deg,#3a0f6b,#8a2fb0);border-color:#ff4fa3;
  <button onclick="op('mAbout')" data-i="about"></button>
  <button id="out" class="hide" onclick="logout()" data-i="logout"></button>
 </header>
+<div class="cline ty" data-i="tag"></div>
 <div class="cline">⚡ <span class="credit"></span></div>
 <div class="cline" id="cnt"></div>
 
 <section id="login" class="card">
  <div class="intro"><b class="ty" data-i="wi"></b><p class="ty" data-i="l1"></p><p class="ty" data-i="l2"></p><p class="ty" data-i="l3"></p></div>
- <h2 class="ty" data-i="loginT"></h2>
- <p class="sub" data-i="loginS"></p>
- <label data-i="tok"></label>
- <input id="tk" type="password" autocomplete="off" data-p="tokph">
- <p><a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=bot-host" data-i="mk"></a></p>
- <button class="p" onclick="login()" data-i="go"></button>
- <p class="sub" style="margin:12px 0 0;font-size:13px" data-i="priv"></p>
+ <div class="seg"><button>🔑 <span data-i="useTok"></span></button></div>
+ <label>$ <span data-i="tok"></span></label>
+ <div class="eye"><input id="tk" type="password" autocomplete="off" data-p="tokph"><button onclick="eye()" aria-label="show">👁</button></div>
+ <p style="text-align:center"><a class="pill" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=bot-host&default_expires_at=none">🔑 <span data-i="mk"></span></a></p>
+ <button class="p big" onclick="login()">&gt; 🚀 <span data-i="go"></span></button>
+ <div class="steps"><div><i>1</i><span data-i="s1"></span></div><div><i>2</i><span data-i="s2"></span></div><div><i>3</i><span data-i="s3"></span></div></div>
+ <p class="sub" style="text-align:center;font-size:13px;margin:14px 0 0" data-i="priv"></p>
 </section>
 
 <section id="app" class="hide">
- <div class="card">
-  <h2><span data-i="hi"></span> <span id="un"></span></h2>
-  <div class="tools" style="margin:0 0 8px"><button onclick="fork()">⑂ <span data-i="fk"></span></button><button onclick="logout()">⎋ <span data-i="logout"></span></button></div>
-  <input id="q" oninput="draw()" data-p="search">
-  <div id="list" style="margin-top:8px"></div>
-  <p class="sub" style="margin:10px 0 0;font-size:13px" data-i="pub"></p>
- </div>
+ <div class="card hero"><div><img id="av" class="av" alt=""><h2>&gt; <span data-i="hey"></span> @<span id="un"></span> 👋</h2><p class="sub ty" data-i="heroCmd" style="margin:0 0 10px"></p>
+  <div class="tools" style="margin:0"><button class="p" onclick="fork()">＋ <span data-i="fk"></span></button><button onclick="logout()">⎋ <span data-i="logout"></span></button></div></div>
+  <div class="ring" id="ring"><b id="rc">0</b></div></div>
+ <div class="stat" id="stat"></div>
+ <div class="card"><div class="lh"><small>// <span data-i="langs"></span></small><small data-i="tapf"></small></div><div id="lbar" class="lbar"></div><div id="lchips"></div></div>
+ <div class="srch"><input id="q" oninput="draw()" data-p="search"><button id="srt" onclick="srt()"></button></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="lh" style="margin-bottom:8px"><small>// <span data-i="yr"></span></small><small id="shown"></small></div>
+ <div id="list"></div>
+ <p class="sub" style="font-size:13px" data-i="pub"></p>
 </section>
 
 <footer>
@@ -140,11 +175,11 @@ button.p{background:linear-gradient(90deg,#3a0f6b,#8a2fb0);border-color:#ff4fa3;
 
 <div class="m" id="mRun"><div class="card">
  <h2><span data-i="runT"></span> <span id="rn"></span></h2>
- <label data-i="aps"></label>
+ <p class="sub hide" id="nosec" data-i="needSec"></p><div id="inp"><label data-i="aps"></label>
  <textarea id="aps" spellcheck="false" placeholder='[{"key":"c_user",...}]'></textarea>
  <label data-i="cfg"></label>
  <textarea id="cfg" spellcheck="false" placeholder="{ ... }"></textarea>
- <p class="sub" style="font-size:13px;margin:8px 0 0" data-i="sec"></p>
+ <p class="sub" style="font-size:13px;margin:8px 0 0" data-i="sec"></p></div>
  <div style="margin-top:12px;display:flex;gap:8px"><button class="p" id="go2" onclick="start()" data-i="start"></button><button onclick="cl('mRun')" data-i="close"></button></div>
  <pre id="log" class="hide"></pre>
  <p class="sf"><span class="credit"></span></p>
@@ -165,22 +200,22 @@ button.p{background:linear-gradient(90deg,#3a0f6b,#8a2fb0);border-color:#ff4fa3;
  <div style="margin-top:12px;display:flex;gap:8px"><button class="p" onclick="sch()" data-i="save"></button><button onclick="sch(1)" data-i="clr"></button><button onclick="cl('mSch')" data-i="close"></button></div></div></div>
 <script>
 window.ty=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.ty').forEach((e,n)=>{clearInterval(e._k);const s=e.textContent;e.textContent='';let i=0;e._k=setTimeout(()=>{e._k=setInterval(()=>{e.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(e._k)},24)},n*280)})};
-(()=>{const c=document.getElementById('rain'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(()=>{const c=document.getElementById('rain'),x=c.getContext('2d');
 const G='{}[]()<>;=#/|0123456789アイウエオカキクケコ',S=16;let W,H,col;
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight;col=Array(Math.ceil(W/S)).fill(0).map(()=>Math.random()*H/S)}
 rs();addEventListener('resize',rs);
-setInterval(()=>{x.fillStyle='rgba(2,8,23,.14)';x.fillRect(0,0,W,H);x.font=S+'px monospace';
-col.forEach((y,i)=>{x.fillStyle=Math.random()>.96?'#9be3ff':'#1f6fe0';x.fillText(G[Math.random()*G.length|0],i*S,y*S);col[i]=y*S>H&&Math.random()>.975?0:y+1})},70)})();
+setInterval(()=>{x.fillStyle='rgba(2,8,23,.09)';x.fillRect(0,0,W,H);x.font='bold '+S+'px monospace';
+col.forEach((y,i)=>{x.fillStyle=Math.random()>.96?'#e6faff':'#1fb4ff';x.fillText(G[Math.random()*G.length|0],i*S,y*S);col[i]=y*S>H&&Math.random()>.975?0:y+1})},70)})();
 </script>
 <script>
 const D={en:{
-title:"BD BOT TEAM RUN WEB",users:"Bots",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
+title:"BD BOT TEAM RUN WEB",users:"Bots",netErr:"Connection problem. You are still logged in, reload the page.",hey:"Hey",heroCmd:"$ run bot -",langs:"Languages",tapf:"tap to filter",yr:"Your repos",shown:"shown",stR:"Repos",stPv:"Private",stPb:"Public",stSt:"Stars",stFk:"Forks",sLat:"Latest",sNam:"Name",sStar:"Stars",ago:"ago",tAll:"All",tFk:"Forks",s1:"Create token",s2:"Paste it above",s3:"Press Run",tag:"> run bots free, 24/7_",useTok:"Use a token",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",noAp:"No appstate found. Put appstate.json in the repo root.",pubWarn:"⚠ Public repo: appstate.json is visible to everyone. A private repo keeps your cookie safe.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
 loginT:"Run your Messenger bot for free",loginS:"Log in with GitHub, pick your bot repo and press Run. Your bot runs inside your own GitHub account.",
 tok:"GitHub token",tokph:"Paste token (ghp_… or github_pat_…)",mk:"Create token ↗ (repo + workflow)",go:"Log in",
 priv:"Your token is saved only in this browser. It is sent only to api.github.com.",
 hi:"Hi",search:"Search your repos…",pub:"Tip: keep the bot repo Public. Public repos get free Actions minutes.",
 run:"Run",stop:"Stop",status:"Status",logs:"Logs",pubt:"Public",privt:"Private",fork:"Fork",
-runT:"Run bot:",aps:"appstate (paste the JSON)",cfg:"config.json (optional, keep passwords out of the repo)",
+runT:"Run bot:",aps:"appstate (leave empty if already added in repo Secrets)",needSec:"No APPSTATE secret in this repo. Add it in repo Settings → Secrets and variables → Actions (name: APPSTATE), or paste it below.",cfg:"config.json (optional, keep passwords out of the repo)",
 sec:"These are encrypted in your browser and saved as Secrets in your own repo. They never reach this site's owner.",
 start:"Start bot",loading:"Loading repos…",none:"No repos found.",
 crafted:"crafted by",help:"Help by Hosting",
@@ -191,13 +226,13 @@ a:`<p>This site starts your Messenger bot on <b>GitHub Actions</b>, inside your 
 <p><b>How to use</b></p><ol><li>Fork the bot to your GitHub (keep it Public).</li><li>Create a token with <i>repo</i> and <i>workflow</i> access and log in here.</li><li>Find your bot repo and press Run.</li><li>Paste your appstate and press Start bot.</li><li>Use Status to check, Stop to stop.</li></ol>
 <p><b>Note</b>: GitHub may not allow 24/7 bots on Actions. Use at your own risk.</p>`},
 bn:{
-title:"BD BOT TEAM RUN WEB",users:"বট",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
+title:"BD BOT TEAM RUN WEB",users:"বট",netErr:"সংযোগে সমস্যা। আপনি লগইন আছেন, পেজ রিলোড করুন।",hey:"হাই",heroCmd:"$ বট চালান -",langs:"ভাষা",tapf:"ফিল্টারে চাপুন",yr:"আপনার রিপো",shown:"টি",stR:"রিপো",stPv:"প্রাইভেট",stPb:"পাবলিক",stSt:"স্টার",stFk:"ফর্ক",sLat:"নতুন",sNam:"নাম",sStar:"স্টার",ago:"আগে",tAll:"সব",tFk:"ফর্ক",s1:"টোকেন বানান",s2:"উপরে পেস্ট করুন",s3:"Run চাপুন",tag:"> বট চলুক ফ্রিতে, ২৪/৭_",useTok:"টোকেন দিন",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",noAp:"appstate পাওয়া যায়নি। রিপোর একদম উপরে appstate.json রাখুন।",pubWarn:"⚠ পাবলিক রিপো: appstate.json সবাই দেখতে পায়। কুকি নিরাপদ রাখতে প্রাইভেট রিপো ভালো।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
 loginT:"ফ্রিতে আপনার মেসেঞ্জার বট চালান",loginS:"GitHub দিয়ে লগইন করুন, বটের রিপো বেছে Run চাপুন। বট চলবে আপনার নিজের GitHub অ্যাকাউন্টে।",
 tok:"GitHub টোকেন",tokph:"টোকেন পেস্ট করুন (ghp_… বা github_pat_…)",mk:"টোকেন বানান ↗ (repo + workflow)",go:"লগইন",
 priv:"টোকেন শুধু এই ব্রাউজারে সেভ থাকে। এটা শুধু api.github.com-এ যায়।",
 hi:"হাই",search:"রিপো খুঁজুন…",pub:"টিপ: বটের রিপো Public রাখুন। Public রিপোতে Actions ফ্রি।",
 run:"রান",stop:"স্টপ",status:"স্ট্যাটাস",logs:"লগ",pubt:"পাবলিক",privt:"প্রাইভেট",fork:"ফর্ক",
-runT:"বট চালান:",aps:"appstate (পুরো JSON পেস্ট করুন)",cfg:"config.json (ঐচ্ছিক, পাসওয়ার্ড রিপোতে রাখবেন না)",
+runT:"বট চালান:",aps:"appstate (রিপোর Secrets-এ আগে দিয়ে থাকলে ফাঁকা রাখুন)",needSec:"এই রিপোতে APPSTATE Secret নেই। রিপোর Settings → Secrets and variables → Actions এ APPSTATE নামে যোগ করুন, অথবা নিচে পেস্ট করুন।",cfg:"config.json (ঐচ্ছিক, পাসওয়ার্ড রিপোতে রাখবেন না)",
 sec:"এগুলো আপনার ব্রাউজারেই এনক্রিপ্ট হয়ে আপনার নিজের রিপোর Secrets-এ সেভ হয়। সাইটের মালিকের কাছে যায় না।",
 start:"বট চালু করুন",loading:"রিপো আনা হচ্ছে…",none:"কোনো রিপো পাওয়া যায়নি।",
 crafted:"তৈরি করেছেন",help:"হোস্টিং সাহায্য",
@@ -221,25 +256,40 @@ async function api(p,o={}){const r=await fetch('https://api.github.com'+p,{metho
  headers:{Authorization:'Bearer '+T,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
  if(!r.ok&&!o.soft){const e=await r.json().catch(()=>({}));throw new Error(r.status+' '+(e.message||''))}return r}
 async function login(){T=$('#tk').value.trim();if(!T)return;
- try{const u=await(await api('/user')).json();localStorage.tok=T;$('#un').textContent=u.login;enter()}catch(e){alert(e.message)}}
+ try{const u=await(await api('/user')).json();try{localStorage.tok=T;navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$('#un').textContent=u.login;enter()}catch(e){alert(e.message)}}
 function logout(){localStorage.removeItem('tok');T='';location.reload()}
 async function enter(){$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#out').classList.remove('hide');
- if(!$('#un').textContent){try{$('#un').textContent=(await(await api('/user')).json()).login}catch(e){return logout()}}
+ const x=await api('/user',{soft:1}).catch(()=>null);if(x&&x.status===401)return logout();
+ if(!x||!x.ok){$('#list').textContent=t('netErr');return}
+ {const u=await x.json();$('#un').textContent=u.login;$('#av').src=u.avatar_url}
  $('#list').textContent=t('loading');R=[];
  for(let p=1;p<=3;p++){const a=await(await api('/user/repos?per_page=100&sort=updated&affiliation=owner&page='+p)).json();R=R.concat(a);if(a.length<100)break}
  draw()}
-function draw(){const q=($('#q').value||'').toLowerCase(),b=$('#list');if(!R.length&&!$('#app').classList.contains('hide')&&b.textContent===t('loading'))return;
- const f=R.filter(r=>r.name.toLowerCase().includes(q));b.innerHTML='';
- if(!f.length){b.textContent=t('none');return}
- f.forEach(r=>{const d=document.createElement('div');d.className='row';
-  d.innerHTML='<div class="nm"></div><button class="p"></button><button class="d"></button><button></button><div class="st"></div>';
-  const n=d.children[0];n.textContent=r.name;
-  const g=document.createElement('span');g.className='tag';g.textContent=r.private?t('privt'):t('pubt');n.append(g);
-  if(r.fork){const k=document.createElement('span');k.className='tag';k.textContent=t('fork');n.append(k)}
-  const[bR,bS,bT]=[d.children[1],d.children[2],d.children[3]],st=d.children[4];
+let FT='all',LG='',SI=0;
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;return s<3600?(s/60|0)+'m':s<86400?(s/3600|0)+'h':(s/86400|0)+'d'};
+function srt(){SI=(SI+1)%3;draw()}
+function eye(){const i=$('#tk');i.type=i.type==='password'?'text':'password'}
+function draw(){const q=($('#q').value||'').toLowerCase(),b=$('#list');
+ if(!R.length){b.textContent=$('#app').classList.contains('hide')?'':t('loading');return}
+ const pv=R.filter(r=>r.private).length,sum=k=>R.reduce((a,r)=>a+(r[k]||0),0);
+ $('#rc').textContent=R.length;$('#ring').style.background='conic-gradient(#2aa9ff 0 '+Math.round((R.length-pv)/R.length*100)+'%,#0c1f47 0)';
+ $('#stat').innerHTML=[[R.length,'📁','stR'],[pv,'🔒','stPv'],[R.length-pv,'🌐','stPb'],[sum('stargazers_count'),'⭐','stSt'],[sum('forks_count'),'🍴','stFk']].map(([n,i,k])=>'<div class="st2"><b>'+n+'</b><small>// '+i+' '+t(k)+'</small></div>').join('');
+ const lc={};R.forEach(r=>{if(r.language)lc[r.language]=(lc[r.language]||0)+1});const lk=Object.keys(lc).sort((x,y)=>lc[y]-lc[x]),col=i=>['#f1e05a','#3fa9ff','#ff4fa3','#2fd27c','#c13cff','#ff9a3c'][i%6];
+ $('#lbar').innerHTML=lk.map((k,i)=>'<u style="flex:'+lc[k]+';background:'+col(i)+'"></u>').join('');
+ $('#lchips').innerHTML=lk.map((k,i)=>'<button class="chip'+(LG===k?' on':'')+'" data-lg="'+k+'"><i style="background:'+col(i)+'"></i>'+k+' '+lc[k]+'</button>').join('');
+ $('#tabs').innerHTML=[['all',t('tAll')],['pub',t('pubt')],['priv',t('privt')],['fork',t('tFk')]].map(([k,l])=>'<button class="'+(FT===k?'on':'')+'" data-ft="'+k+'">'+l+'</button>').join('');
+ const f=R.filter(r=>r.name.toLowerCase().includes(q)&&(FT==='all'||(FT==='pub'&&!r.private)||(FT==='priv'&&r.private)||(FT==='fork'&&r.fork))&&(!LG||r.language===LG));
+ f.sort(SI===0?(x,y)=>new Date(y.pushed_at)-new Date(x.pushed_at):SI===1?(x,y)=>x.name.localeCompare(y.name):(x,y)=>y.stargazers_count-x.stargazers_count);
+ $('#srt').textContent=t(['sLat','sNam','sStar'][SI]);$('#shown').textContent=f.length+' '+t('shown');
+ b.innerHTML='';if(!f.length){b.textContent=t('none');return}
+ f.forEach(r=>{const d=document.createElement('div');d.className='rc '+(r.private?'pv':'pb');
+  d.innerHTML='<div class="rt"><span class="ic">'+(r.private?'🔒':'📘')+'</span><div class="ri"><div class="nm"></div><div class="meta"></div></div></div><div class="rb"><button class="p"></button><button class="d"></button><button></button></div><div class="st"></div>';
+  const n=d.querySelector('.nm');n.textContent='$ '+r.name;const g=document.createElement('span');g.className='tag';g.textContent=r.private?t('privt'):t('pubt');n.append(g);
+  d.querySelector('.meta').textContent=(r.language?'● '+r.language+'  ':'')+'⎇ '+r.default_branch+'  '+ago(r.pushed_at)+' '+t('ago')+'  ⭐ '+r.stargazers_count+'  🍴 '+r.forks_count;
+  const[bR,bS,bT]=d.querySelectorAll('.rb button'),st=d.querySelector('.st');
   bR.textContent='▶ '+t('run');bS.textContent='■ '+t('stop');bT.textContent=t('status');
-  bR.onclick=()=>{cur=r;$('#rn').textContent=r.full_name;$('#log').textContent='';$('#log').classList.add('hide');$('#go2').disabled=false;op('mRun')};
-  bS.onclick=()=>stop(r,st);bT.onclick=()=>tog(r,st);EL[r.full_name]=st;if(P[r.full_name]&&P[r.full_name].open)mount(r,st);$('#list').append(d)})}
+  bR.onclick=()=>{cur=r;$('#rn').textContent=r.full_name;$('#log').textContent='';$('#log').classList.add('hide');$('#go2').disabled=false;['#inp','#go2','#nosec'].forEach(s=>$(s).classList.add('hide'));op('mRun');start()};
+  bS.onclick=()=>stop(r,st);bT.onclick=()=>tog(r,st);EL[r.full_name]=st;if(P[r.full_name]&&P[r.full_name].open)mount(r,st);b.append(d)})}
 const CR='乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐',P={},ST={},EL={};
 const fmt=s=>{s=Math.max(0,s|0);return[s/3600|0,s/60%60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')};
 function tog(r,el){const p=P[r.full_name]=P[r.full_name]||{r};p.open=!p.open;if(p.open){mount(r,el);poll(r)}else el.innerHTML=''}
@@ -305,14 +355,15 @@ async function putSecret(r,pk,name,val){const k=sodium.from_base64(pk.key,sodium
  const e=sodium.to_base64(sodium.crypto_box_seal(val,k),sodium.base64_variants.ORIGINAL);
  await api('/repos/'+r.full_name+'/actions/secrets/'+name,{method:'PUT',body:{encrypted_value:e,key_id:pk.key_id}})}
 async function start(){const r=cur,full=r.full_name;let aps=$('#aps').value.trim(),cfg=$('#cfg').value.trim();
- try{const a=JSON.parse(aps);if(!Array.isArray(a)||!a.length)throw 0}catch(e){return alert(t('bad'))}
+ if(aps){try{const a=JSON.parse(aps);if(!Array.isArray(a)||!a.length)throw 0}catch(e){return alert(t('bad'))}}
  if(cfg){try{JSON.parse(cfg)}catch(e){return alert('config.json: invalid JSON')}}
  $('#go2').disabled=true;
- try{const inf=await(await api('/repos/'+full)).json();if(!(inf.parent&&inf.parent.full_name===SRC)&&!confirm(t('forkWarn')))throw new Error('cancelled');say('1/6 libsodium…');await sodium_load();
+ try{if(!aps){const inf=await(await api('/repos/'+full)).json(),f=await api('/repos/'+full+'/contents/appstate.json',{soft:1}),s=await api('/repos/'+full+'/actions/secrets/APPSTATE',{soft:1});
+  if(f.status!==200&&s.status!==200)throw new Error(t('noAp'));if(f.status===200&&!inf.private)say(t('pubWarn'))}say('1/6 libsodium…');await sodium_load();
   say('2/6 Actions…');await api('/repos/'+full+'/actions/permissions',{method:'PUT',body:{enabled:true,allowed_actions:'all'},soft:1});
   const pkg=await api('/repos/'+full+'/contents/package.json',{soft:1});if(pkg.status===404)say(t('nopkg'));
   say('3/6 Secrets…');const pk=await(await api('/repos/'+full+'/actions/secrets/public-key')).json();
-  await putSecret(r,pk,'APPSTATE',aps);
+  if(aps)await putSecret(r,pk,'APPSTATE',aps);
   const has=await api('/repos/'+full+'/actions/secrets/STATE_KEY',{soft:1});
   if(has.status===404){const a=new Uint8Array(32);crypto.getRandomValues(a);await putSecret(r,pk,'STATE_KEY',btoa(String.fromCharCode(...a)))}
   if(cfg)await putSecret(r,pk,'CONFIG_B64',b64(cfg));
@@ -328,6 +379,7 @@ async function start(){const r=cur,full=r.full_name;let aps=$('#aps').value.trim
   $('#aps').value='';$('#cfg').value=''}
  catch(e){say('✖ '+e.message);$('#go2').disabled=false}}
 document.querySelectorAll('.credit').forEach(e=>e.textContent=CR);
+$('#tabs').onclick=e=>{const k=e.target.dataset.ft;if(k){FT=k;draw()}};$('#lchips').onclick=e=>{const c=e.target.closest('[data-lg]');if(c){LG=LG===c.dataset.lg?'':c.dataset.lg;draw()}};
 tr();if(T)enter();
 count();setInterval(count,60000);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
