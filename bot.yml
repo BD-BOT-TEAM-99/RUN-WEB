@@ -78,7 +78,6 @@ jobs:
 
       - name: Check secrets
         run: |
-          [ -n "${{ secrets.APPSTATE }}" ] || { echo "::error::APPSTATE secret missing"; exit 1; }
           [ -n "$STATE_KEY" ] || { echo "::error::STATE_KEY secret missing"; exit 1; }
 
       # ---- wait until the older run has fully finished (it saves state first) ----
@@ -108,9 +107,14 @@ jobs:
           if [ -f state.enc ]; then
             openssl enc -d -aes-256-cbc -pbkdf2 -pass env:STATE_KEY -in state.enc | tar xz || echo "state restore skipped"
           fi
-          # newest cookies win: saved state first, else the secret
-          if [ -s .state/appstate.json ]; then cp .state/appstate.json appstate.json
-          else printf '%s' "$APPSTATE" > appstate.json; fi
+          # cookie source: APPSTATE secret if set, else appstate.json from the repo
+          if [ -n "$APPSTATE" ]; then printf '%s' "$APPSTATE" > /tmp/appstate.src
+          elif [ -s appstate.json ]; then cp appstate.json /tmp/appstate.src
+          else echo "::error::No appstate found (add appstate.json to the repo root)"; exit 1; fi
+          H=$(sha256sum /tmp/appstate.src | cut -d' ' -f1)
+          # refreshed cookies from the last run win, unless you replaced the source cookie
+          if [ -s .state/appstate.json ] && [ "$(cat .state/appstate.hash 2>/dev/null)" = "$H" ]; then cp .state/appstate.json appstate.json
+          else cp /tmp/appstate.src appstate.json; echo "$H" > .state/appstate.hash; fi
           [ -n "$CONFIG_B64" ] && printf '%s' "$CONFIG_B64" | base64 -d > config.json || true
 
       - name: Run bot
