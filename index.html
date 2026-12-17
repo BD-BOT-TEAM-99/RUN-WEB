@@ -126,6 +126,10 @@ button.p{background:linear-gradient(90deg,#1f3fb8,#2aa9ff);border-color:#2aa9ff;
 /* button text white */
 button,button.p,button.d,.lang button.on,.tabs button,.tabs button.on,.seg button,.pill,.chip,.tools button,.rb button{color:#fff;text-shadow:none}
 button span,.pill span,.chip span{color:#fff}
+.rc.on{border-color:#2aa9ff;box-shadow:0 0 22px #2aa9ff66,inset 0 0 18px #2aa9ff22;background:#0a1f4ccc}
+.tag.ol{color:#fff;background:#1f6fe0;border-color:#2aa9ff}
+.rb button.live{background:linear-gradient(90deg,#1f6fe0,#2aa9ff);border-color:#7fd3ff;box-shadow:0 0 12px #2aa9ffaa}
+#fl button{display:block;width:100%;text-align:left;margin:4px 0}
 </style></head><body>
 <canvas id="rain"></canvas>
 <div class="w">
@@ -198,6 +202,9 @@ button span,.pill span,.chip span{color:#fff}
 <div class="m" id="mSch"><div class="card"><h2 data-i="schT"></h2>
  <label data-i="from"></label><input id="sf" type="number" min="0" max="23"><label data-i="to"></label><input id="su" type="number" min="0" max="23">
  <div style="margin-top:12px;display:flex;gap:8px"><button class="p" onclick="sch()" data-i="save"></button><button onclick="sch(1)" data-i="clr"></button><button onclick="cl('mSch')" data-i="close"></button></div></div></div>
+<div class="m" id="mFiles"><div class="card"><h2 id="fp" style="word-break:break-all;font-size:15px"></h2>
+ <div class="tools"><button onclick="fup()">⬅ <span data-i="back"></span></button><button onclick="cl('mFiles')" data-i="close"></button></div>
+ <div id="fl" style="margin-top:8px"></div><pre id="fv" class="hide" style="max-height:60vh"></pre><p class="sf"><span class="credit"></span></p></div></div>
 <script>
 window.ty=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.ty').forEach((e,n)=>{clearInterval(e._k);const s=e.textContent;e.textContent='';let i=0;e._k=setTimeout(()=>{e._k=setInterval(()=>{e.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(e._k)},24)},n*280)})};
 (()=>{const c=document.getElementById('rain'),x=c.getContext('2d');
@@ -209,7 +216,7 @@ col.forEach((y,i)=>{x.fillStyle=Math.random()>.96?'#e6faff':'#1fb4ff';x.fillText
 </script>
 <script>
 const D={en:{
-title:"BD BOT TEAM RUN WEB",users:"Bots",netErr:"Connection problem. You are still logged in, reload the page.",hey:"Hey",heroCmd:"$ run bot -",langs:"Languages",tapf:"tap to filter",yr:"Your repos",shown:"shown",stR:"Repos",stPv:"Private",stPb:"Public",stSt:"Stars",stFk:"Forks",sLat:"Latest",sNam:"Name",sStar:"Stars",ago:"ago",tAll:"All",tFk:"Forks",s1:"Create token",s2:"Paste it above",s3:"Press Run",tag:"> run bots free, 24/7_",useTok:"Use a token",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",noAp:"No appstate found. Put appstate.json in the repo root.",pubWarn:"⚠ Public repo: appstate.json is visible to everyone. A private repo keeps your cookie safe.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
+title:"BD BOT TEAM RUN WEB",users:"Bots",files:"Files",back:"Back",hid:"Hidden for safety.",bin:"Binary file, not shown.",online:"Online",errC:"✖ Cookie not working (expired or broken)",errX:"✖ Bot stopped unexpectedly, check Log",badAp:"Cookie (appstate) is broken or empty. Put a fresh one, then press Run.",expAp:"Cookie (appstate) expired. Put a fresh one, then press Run.",netErr:"Connection problem. You are still logged in, reload the page.",hey:"Hey",heroCmd:"$ run bot -",langs:"Languages",tapf:"tap to filter",yr:"Your repos",shown:"shown",stR:"Repos",stPv:"Private",stPb:"Public",stSt:"Stars",stFk:"Forks",sLat:"Latest",sNam:"Name",sStar:"Stars",ago:"ago",tAll:"All",tFk:"Forks",s1:"Create token",s2:"Paste it above",s3:"Press Run",tag:"> run bots free, 24/7_",useTok:"Use a token",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",noAp:"No cookie (appstate) found. Put it in the repo as appstate.json, then press Run.",pubWarn:"⚠ Public repo: appstate.json is visible to everyone. A private repo keeps your cookie safe.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
 loginT:"Run your Messenger bot for free",loginS:"Log in with GitHub, pick your bot repo and press Run. Your bot runs inside your own GitHub account.",
 tok:"GitHub token",tokph:"Paste token (ghp_… or github_pat_…)",mk:"Create token ↗ (repo + workflow)",go:"Log in",
 priv:"Your token is saved only in this browser. It is sent only to api.github.com.",
@@ -226,7 +233,7 @@ a:`<p>This site starts your Messenger bot on <b>GitHub Actions</b>, inside your 
 <p><b>How to use</b></p><ol><li>Fork the bot to your GitHub (keep it Public).</li><li>Create a token with <i>repo</i> and <i>workflow</i> access and log in here.</li><li>Find your bot repo and press Run.</li><li>Paste your appstate and press Start bot.</li><li>Use Status to check, Stop to stop.</li></ol>
 <p><b>Note</b>: GitHub may not allow 24/7 bots on Actions. Use at your own risk.</p>`},
 bn:{
-title:"BD BOT TEAM RUN WEB",users:"বট",netErr:"সংযোগে সমস্যা। আপনি লগইন আছেন, পেজ রিলোড করুন।",hey:"হাই",heroCmd:"$ বট চালান -",langs:"ভাষা",tapf:"ফিল্টারে চাপুন",yr:"আপনার রিপো",shown:"টি",stR:"রিপো",stPv:"প্রাইভেট",stPb:"পাবলিক",stSt:"স্টার",stFk:"ফর্ক",sLat:"নতুন",sNam:"নাম",sStar:"স্টার",ago:"আগে",tAll:"সব",tFk:"ফর্ক",s1:"টোকেন বানান",s2:"উপরে পেস্ট করুন",s3:"Run চাপুন",tag:"> বট চলুক ফ্রিতে, ২৪/৭_",useTok:"টোকেন দিন",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",noAp:"appstate পাওয়া যায়নি। রিপোর একদম উপরে appstate.json রাখুন।",pubWarn:"⚠ পাবলিক রিপো: appstate.json সবাই দেখতে পায়। কুকি নিরাপদ রাখতে প্রাইভেট রিপো ভালো।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
+title:"BD BOT TEAM RUN WEB",users:"বট",files:"ফাইল",back:"পিছনে",hid:"নিরাপত্তার জন্য লুকানো।",bin:"বাইনারি ফাইল, দেখানো যাচ্ছে না।",online:"অনলাইন",errC:"✖ কুকি কাজ করছে না (মেয়াদ উত্তীর্ণ বা নষ্ট)",errX:"✖ বট হঠাৎ বন্ধ হয়েছে, লগ দেখুন",badAp:"কুকি (appstate) নষ্ট বা ফাঁকা। নতুন কুকি বসিয়ে Run চাপুন।",expAp:"কুকি (appstate) মেয়াদ উত্তীর্ণ। নতুন কুকি বসিয়ে Run চাপুন।",netErr:"সংযোগে সমস্যা। আপনি লগইন আছেন, পেজ রিলোড করুন।",hey:"হাই",heroCmd:"$ বট চালান -",langs:"ভাষা",tapf:"ফিল্টারে চাপুন",yr:"আপনার রিপো",shown:"টি",stR:"রিপো",stPv:"প্রাইভেট",stPb:"পাবলিক",stSt:"স্টার",stFk:"ফর্ক",sLat:"নতুন",sNam:"নাম",sStar:"স্টার",ago:"আগে",tAll:"সব",tFk:"ফর্ক",s1:"টোকেন বানান",s2:"উপরে পেস্ট করুন",s3:"Run চাপুন",tag:"> বট চলুক ফ্রিতে, ২৪/৭_",useTok:"টোকেন দিন",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",noAp:"কুকি (appstate) নেই। রিপোতে appstate.json বসান, তারপর Run চাপুন।",pubWarn:"⚠ পাবলিক রিপো: appstate.json সবাই দেখতে পায়। কুকি নিরাপদ রাখতে প্রাইভেট রিপো ভালো।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
 loginT:"ফ্রিতে আপনার মেসেঞ্জার বট চালান",loginS:"GitHub দিয়ে লগইন করুন, বটের রিপো বেছে Run চাপুন। বট চলবে আপনার নিজের GitHub অ্যাকাউন্টে।",
 tok:"GitHub টোকেন",tokph:"টোকেন পেস্ট করুন (ghp_… বা github_pat_…)",mk:"টোকেন বানান ↗ (repo + workflow)",go:"লগইন",
 priv:"টোকেন শুধু এই ব্রাউজারে সেভ থাকে। এটা শুধু api.github.com-এ যায়।",
@@ -264,7 +271,7 @@ async function enter(){$('#login').classList.add('hide');$('#app').classList.rem
  {const u=await x.json();$('#un').textContent=u.login;$('#av').src=u.avatar_url}
  $('#list').textContent=t('loading');R=[];
  for(let p=1;p<=3;p++){const a=await(await api('/user/repos?per_page=100&sort=updated&affiliation=owner&page='+p)).json();R=R.concat(a);if(a.length<100)break}
- draw()}
+ draw();R.filter(r=>(r.topics||[]).includes(TOPIC)).forEach(r=>{const p=P[r.full_name]=P[r.full_name]||{r};p.r=r;p.watch=true;poll(r)})}
 let FT='all',LG='',SI=0;
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;return s<3600?(s/60|0)+'m':s<86400?(s/3600|0)+'h':(s/86400|0)+'d'};
 function srt(){SI=(SI+1)%3;draw()}
@@ -283,13 +290,13 @@ function draw(){const q=($('#q').value||'').toLowerCase(),b=$('#list');
  $('#srt').textContent=t(['sLat','sNam','sStar'][SI]);$('#shown').textContent=f.length+' '+t('shown');
  b.innerHTML='';if(!f.length){b.textContent=t('none');return}
  f.forEach(r=>{const d=document.createElement('div');d.className='rc '+(r.private?'pv':'pb');
-  d.innerHTML='<div class="rt"><span class="ic">'+(r.private?'🔒':'📘')+'</span><div class="ri"><div class="nm"></div><div class="meta"></div></div></div><div class="rb"><button class="p"></button><button class="d"></button><button></button></div><div class="st"></div>';
+  d.innerHTML='<div class="rt"><span class="ic">'+(r.private?'🔒':'📘')+'</span><div class="ri"><div class="nm"></div><div class="meta"></div></div></div><div class="rb"><button class="p"></button><button class="d"></button><button></button><button></button></div><div class="st"></div>';
   const n=d.querySelector('.nm');n.textContent='$ '+r.name;const g=document.createElement('span');g.className='tag';g.textContent=r.private?t('privt'):t('pubt');n.append(g);
   d.querySelector('.meta').textContent=(r.language?'● '+r.language+'  ':'')+'⎇ '+r.default_branch+'  '+ago(r.pushed_at)+' '+t('ago')+'  ⭐ '+r.stargazers_count+'  🍴 '+r.forks_count;
-  const[bR,bS,bT]=d.querySelectorAll('.rb button'),st=d.querySelector('.st');
-  bR.textContent='▶ '+t('run');bS.textContent='■ '+t('stop');bT.textContent=t('status');
+  const[bR,bS,bT,bF]=d.querySelectorAll('.rb button'),st=d.querySelector('.st');
+  bR.textContent='▶ '+t('run');bS.textContent='■ '+t('stop');bT.textContent=t('status');bF.textContent='📁 '+t('files');bF.onclick=()=>files(r,'');
   bR.onclick=()=>{cur=r;$('#rn').textContent=r.full_name;$('#log').textContent='';$('#log').classList.add('hide');$('#go2').disabled=false;['#inp','#go2','#nosec'].forEach(s=>$(s).classList.add('hide'));op('mRun');start()};
-  bS.onclick=()=>stop(r,st);bT.onclick=()=>tog(r,st);EL[r.full_name]=st;if(P[r.full_name]&&P[r.full_name].open)mount(r,st);b.append(d)})}
+  bS.onclick=()=>stop(r,st);bT.onclick=()=>tog(r,st);EL[r.full_name]=st;if(P[r.full_name]&&P[r.full_name].open)mount(r,st);b.append(d);mark(r.full_name)})}
 const CR='乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐',P={},ST={},EL={};
 const fmt=s=>{s=Math.max(0,s|0);return[s/3600|0,s/60%60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')};
 function tog(r,el){const p=P[r.full_name]=P[r.full_name]||{r};p.open=!p.open;if(p.open){mount(r,el);poll(r)}else el.innerHTML=''}
@@ -311,7 +318,7 @@ async function restart(r){await setVar(r,'1');await cancelAll(r);
  const p=P[r.full_name]=P[r.full_name]||{r};delete p.frozen;p.launch=Date.now()/1000;p.d=null;p.h=[];p.open=true;if(EL[r.full_name])mount(r,EL[r.full_name]);return dispatch(r)}
 async function act(a,r,el){const p=P[r.full_name],n=m=>{const e=el.querySelector('[data-k=msg]');if(e)e.textContent=m};
  try{if(a==='lg'){p.logOpen=!p.logOpen;el.querySelector('[data-k=lg]').classList.toggle('hide',!p.logOpen);if(p.logOpen)rlog(r,p)}
- else if(a==='rs'){n('…');await restart(r);n(t('done'))}
+ else if(a==='rs'){n('…');const ce=await cookieCheck(r.full_name);if(ce)return n(ce);await restart(r);n(t('done'))}
  else if(a==='sy'){const x=await api('/repos/'+r.full_name+'/merge-upstream',{method:'POST',body:{branch:r.default_branch},soft:1});n((await x.json()).message||t('done'))}
  else if(a==='ap'){cur=r;$('#ar').textContent=r.full_name;op('mApp')}
  else if(a==='sc'){cur=r;op('mSch')}}catch(e){n(e.message)}}
@@ -322,6 +329,29 @@ async function updApp(){const r=cur,aps=$('#na').value.trim();try{if(!Array.isAr
 async function sch(clear){const r=cur,f=$('#sf').value,u=$('#su').value;
  try{if(clear){for(const n of['OFF_FROM','OFF_TO'])await api('/repos/'+r.full_name+'/actions/variables/'+n,{method:'DELETE',soft:1})}
  else{if(f===''||u===''||+f<0||+f>23||+u<0||+u>23)return alert('0-23');await setVar(r,f,'OFF_FROM');await setVar(r,u,'OFF_TO')}cl('mSch');alert(t('done'))}catch(e){alert(e.message)}}
+
+const live=p=>p&&p.frozen==null&&p.d&&p.d.running&&Date.now()/1000-p.seen<100;
+function mark(f){const e=EL[f],c=e&&e.closest('.rc');if(!c)return;const on=live(P[f]);c.classList.toggle('on',on);
+ const b=c.querySelector('.rb button:nth-child(3)');if(b)b.classList.toggle('live',on);
+ let g=c.querySelector('.ol');if(on&&!g){g=document.createElement('span');g.className='tag ol';g.textContent='● '+t('online');c.querySelector('.nm').append(g)}else if(!on&&g)g.remove()}
+async function cookieCheck(full){
+ if((await api('/repos/'+full+'/actions/secrets/APPSTATE',{soft:1})).status===200)return '';
+ const f=await api('/repos/'+full+'/contents/appstate.json',{soft:1});if(f.status!==200)return t('noAp');
+ let a;try{a=JSON.parse(decodeURIComponent(escape(atob(((await f.json()).content||'').replace(/\s/g,'')))))}catch(e){return t('badAp')}
+ if(!Array.isArray(a))return t('badAp');
+ const g=k=>a.find(c=>c&&(c.key===k||c.name===k)),cu=g('c_user'),xs=g('xs');
+ if(!cu||!xs||!cu.value||!xs.value)return t('badAp');
+ const now=Date.now()/1000;
+ for(const c of[cu,xs]){let e=c.expirationDate||c.expires||c.expiry;if(e){e=typeof e==='number'?e:Date.parse(e)/1000;if(e>1e12)e/=1000;if(e&&e<now)return t('expAp')}}
+ return ''}
+let FP='',FR=null;
+async function files(r,path){FR=r;FP=path;op('mFiles');const L=$('#fl'),v=$('#fv');$('#fp').textContent=r.full_name+'/'+path;v.classList.add('hide');L.textContent=t('loading');
+ const x=await api('/repos/'+r.full_name+'/contents'+(path?'/'+path.split('/').map(encodeURIComponent).join('/'):'')+'?ref='+r.default_branch,{soft:1});
+ if(!x.ok){L.textContent=x.status;return}
+ const j=await x.json();
+ if(!Array.isArray(j)){L.textContent='';let s;if(/^appstate.*\.json$/i.test(j.name))s=t('hid');else{try{const b=atob((j.content||'').replace(/\s/g,''));s=b.includes('\0')?t('bin'):decodeURIComponent(escape(b))}catch(e){s=t('bin')}}v.textContent=s;v.classList.remove('hide');return}
+ L.innerHTML='';j.sort((a,b)=>(b.type==='dir')-(a.type==='dir')||a.name.localeCompare(b.name)).forEach(i=>{const b=document.createElement('button');b.textContent=(i.type==='dir'?'📁 ':'📄 ')+i.name+(i.type==='file'?'  ·  '+(i.size/1024).toFixed(1)+' KB':'');b.onclick=()=>files(r,i.path);L.append(b)})}
+function fup(){files(FR,FP.split('/').slice(0,-1).join('/'))}
 const SRC='JUWEL-CHAT-BOT/BD-BOT-TEAM',TOPIC='bd-bot-team-run-web';
 async function fork(){try{await api('/repos/'+SRC+'/forks',{method:'POST',body:{default_branch_only:true}});alert(t('done'));setTimeout(enter,6000)}catch(e){alert(e.message)}}
 async function notice(){try{const j=await(await fetch('notice.json?t='+Date.now())).json(),m=j[L]||j.en||'',e=$('#nt');e.textContent=m;e.classList.toggle('hide',!m)}catch(e){}}
@@ -333,21 +363,21 @@ function paint(f){const el=ST[f],p=P[f];if(!el||!p||!p.open||!el.isConnected)ret
  const now=Date.now()/1000,ok=d&&(!p.launch||d.startedAt>=p.launch-120);let s='nodata',up=0;
  if(p.frozen!=null){s='off';up=p.frozen}
  else if(!ok)s=p.launch?'boot':'nodata';
- else{const live=d.running&&now-p.seen<100;s=live?'on':'off';up=d.ts-d.startedAt+(live?now-p.seen:0)}
- p.up=up;const c=q('state');c.textContent=t(s);c.style.color=s==='on'?'#2fd27c':s==='off'?'#ff5b6b':'#8da1d4';q('up').textContent=fmt(up);
+ else{const live=d.running&&now-p.seen<100;s=live?'on':'off';if(!live&&d.error)s=d.error==='cookie'?'errC':'errX';up=d.ts-d.startedAt+(live?now-p.seen:0)}
+ p.up=up;const c=q('state');c.textContent=t(s);c.style.color=s==='on'?'#2fd27c':(s==='off'||s[0]==='e')?'#ff5b6b':'#8da1d4';q('up').textContent=fmt(up);
  if(ok){set('ram',d.ramUsed+' / '+d.ramTotal+' MB',d.ramUsed/d.ramTotal);set('bm',d.botMem+' MB',d.botMem/d.ramTotal);
   set('rom',(d.diskUsed/1024).toFixed(1)+' / '+(d.diskTotal/1024).toFixed(1)+' GB',d.diskUsed/d.diskTotal);
   set('cpu',d.cpu+'% · '+d.cores+' cores',d.cpu/100);set('ping',d.ping+' ms',d.ping/500);graph(el,p)}}
 async function poll(r){const p=P[r.full_name];if(!p)return;try{const x=await api('/repos/'+r.full_name+'/contents/stats.json?ref=bot-stats&t='+Date.now(),{soft:1});
- if(x.status===200){const j=JSON.parse(atob((await x.json()).content.replace(/\s/g,'')));if(!p.d||p.d.ts!==j.ts){p.seen=Date.now()/1000;(p.h=p.h||[]).push([j.ramUsed/j.ramTotal,j.cpu/100]);if(p.h.length>60)p.h.shift()}p.d=j}if(p.logOpen)await rlog(r,p)}catch(e){}paint(r.full_name)}
-setInterval(()=>{for(const f in P)if(P[f].open)poll(P[f].r)},10000);setInterval(()=>{for(const f in P)paint(f)},1000);
+ if(x.status===200){const j=JSON.parse(atob((await x.json()).content.replace(/\s/g,'')));if(!p.d||p.d.ts!==j.ts){p.seen=Date.now()/1000;(p.h=p.h||[]).push([j.ramUsed/j.ramTotal,j.cpu/100]);if(p.h.length>60)p.h.shift()}p.d=j}if(p.logOpen)await rlog(r,p)}catch(e){}paint(r.full_name);mark(r.full_name)}
+setInterval(()=>{for(const f in P)if(P[f].open||P[f].watch)poll(P[f].r)},10000);setInterval(()=>{for(const f in P)paint(f)},1000);
 async function setVar(r,v,n='BOT_ENABLED'){const p='/repos/'+r.full_name+'/actions/variables';
  const x=await api(p+'/'+n,{method:'PATCH',body:{name:n,value:v},soft:1});
  if(x.status===404)await api(p,{method:'POST',body:{name:n,value:v},soft:1})}
 async function stop(r,el){try{await setVar(r,'0');
  for(const s of['in_progress','queued']){const j=await(await api('/repos/'+r.full_name+'/actions/runs?status='+s+'&per_page=10',{soft:1})).json();
   for(const x of j.workflow_runs||[])await api('/repos/'+r.full_name+'/actions/runs/'+x.id+'/cancel',{method:'POST',soft:1})}
- const p=P[r.full_name]||(P[r.full_name]={r});p.frozen=p.up||0;p.open=true;mount(r,el)}catch(e){el.textContent=e.message}}
+ const p=P[r.full_name]||(P[r.full_name]={r});p.frozen=p.up||0;p.open=true;mount(r,el);mark(r.full_name)}catch(e){el.textContent=e.message}}
 let SO;function sodium_load(){return SO||(SO=new Promise((ok,no)=>{const u=['https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.13/dist/browsers/sodium.js','https://cdnjs.cloudflare.com/ajax/libs/libsodium-wrappers/0.7.13/sodium.min.js'];let i=0;
  (function n(){const s=document.createElement('script');s.src=u[i];s.onload=async()=>{await sodium.ready;ok()};s.onerror=()=>{++i<u.length?n():no(new Error('libsodium load failed'))};document.head.append(s)})()}))}
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
@@ -358,8 +388,7 @@ async function start(){const r=cur,full=r.full_name;let aps=$('#aps').value.trim
  if(aps){try{const a=JSON.parse(aps);if(!Array.isArray(a)||!a.length)throw 0}catch(e){return alert(t('bad'))}}
  if(cfg){try{JSON.parse(cfg)}catch(e){return alert('config.json: invalid JSON')}}
  $('#go2').disabled=true;
- try{if(!aps){const inf=await(await api('/repos/'+full)).json(),f=await api('/repos/'+full+'/contents/appstate.json',{soft:1}),s=await api('/repos/'+full+'/actions/secrets/APPSTATE',{soft:1});
-  if(f.status!==200&&s.status!==200)throw new Error(t('noAp'));if(f.status===200&&!inf.private)say(t('pubWarn'))}say('1/6 libsodium…');await sodium_load();
+ try{if(!aps){const ce=await cookieCheck(full);if(ce)throw new Error(ce);const inf=await(await api('/repos/'+full)).json();if(!inf.private&&(await api('/repos/'+full+'/contents/appstate.json',{soft:1})).status===200)say(t('pubWarn'))}say('1/6 libsodium…');await sodium_load();
   say('2/6 Actions…');await api('/repos/'+full+'/actions/permissions',{method:'PUT',body:{enabled:true,allowed_actions:'all'},soft:1});
   const pkg=await api('/repos/'+full+'/contents/package.json',{soft:1});if(pkg.status===404)say(t('nopkg'));
   say('3/6 Secrets…');const pk=await(await api('/repos/'+full+'/actions/secrets/public-key')).json();
@@ -375,7 +404,7 @@ async function start(){const r=cur,full=r.full_name;let aps=$('#aps').value.trim
   for(let i=0;i<6&&!done;i++){await new Promise(z=>setTimeout(z,i?3000:1500));
    const x=await api('/repos/'+full+'/actions/workflows/bot.yml/dispatches',{method:'POST',body:{ref:r.default_branch,inputs:{handover:'no'}},soft:1});done=x.status===204}
   say(done?t('ok'):'Dispatch failed: open the Actions tab and press Run workflow.');
-  if(done){const p=P[full]||(P[full]={r});delete p.frozen;p.launch=Date.now()/1000;p.d=null;p.open=true;if(EL[full])mount(r,EL[full])}
+  if(done){const p=P[full]||(P[full]={r});delete p.frozen;p.launch=Date.now()/1000;p.d=null;p.open=true;p.watch=true;if(EL[full])mount(r,EL[full])}
   $('#aps').value='';$('#cfg').value=''}
  catch(e){say('✖ '+e.message);$('#go2').disabled=false}}
 document.querySelectorAll('.credit').forEach(e=>e.textContent=CR);
