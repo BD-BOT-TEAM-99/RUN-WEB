@@ -133,6 +133,15 @@ button span,.pill span,.chip span{color:#fff}
 .rb button.p{background:linear-gradient(90deg,#5b1fa8,#a23bff);border-color:#c27bff;box-shadow:0 0 14px #a23bff66}
 .rb button.d{background:linear-gradient(90deg,#7a0f1f,#e0364d);border-color:#ff6b7d}
 .rb button.live{background:linear-gradient(90deg,#128a4a,#2fd27c);border-color:#7dffb4;box-shadow:0 0 14px #2fd27caa}
+@keyframes olc{0%{background:#e0364d;border-color:#ff8a98;color:#fff}20%{background:#1f6fe0;border-color:#7fd3ff;color:#fff}40%{background:#1fb865;border-color:#7dffb4;color:#fff}60%{background:#f1c40f;border-color:#fff3a0;color:#1a1a1a}80%{background:#a23bff;border-color:#d9a8ff;color:#fff}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.tag.ol{display:inline-block;font-weight:700;animation:olc 5s steps(1,end) infinite,bob 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.tag.ol{animation:olc 5s steps(1,end) infinite,bob 1s ease-in-out infinite!important}}
+.cnt3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.cnt3 div{background:#06122dad;border:1px solid #1b4f9a;border-top:3px solid #2aa9ff;border-radius:12px;padding:8px 4px;text-align:center}
+.cnt3 div:nth-child(3){border-top-color:#2fd27c}
+.cnt3 b{display:block;font-family:Orbitron,sans-serif;font-size:22px;color:#ff6fb5}
+.cnt3 small{color:#ffb3dc;font-size:11.5px}
 </style></head><body>
 <canvas id="rain"></canvas>
 <div class="w">
@@ -146,7 +155,7 @@ button span,.pill span,.chip span{color:#fff}
 </header>
 <div class="cline ty" data-i="tag"></div>
 <div class="cline">⚡ <span class="credit"></span></div>
-<div class="cline" id="cnt"></div>
+<div class="cnt3" id="cnt"></div>
 
 <section id="login" class="card">
  <div class="intro"><b class="ty" data-i="wi"></b><p class="ty" data-i="l1"></p><p class="ty" data-i="l2"></p><p class="ty" data-i="l3"></p></div>
@@ -222,7 +231,7 @@ col.forEach((y,i)=>{x.fillStyle=Math.random()>.96?'#e6faff':'#1fb4ff';x.fillText
 </script>
 <script>
 const D={en:{
-title:"BD BOT TEAM RUN WEB",users:"Bots",usrs:"Users",yes:"Yes",no:"No",qRun:"Run the bot on {n}?",qStop:"⚠ Warning: stop the bot on {n}? Uptime will freeze.",qOut:"Log out? You will need your token again.",qRs:"Restart the bot?",files:"Files",back:"Back",hid:"Hidden for safety.",bin:"Binary file, not shown.",online:"Online",errC:"✖ Cookie not working (expired or broken)",errX:"✖ Bot stopped unexpectedly, check Log",badAp:"Cookie (appstate) is broken or empty. Put a fresh one, then press Run.",expAp:"Cookie (appstate) expired. Put a fresh one, then press Run.",netErr:"Connection problem. You are still logged in, reload the page.",hey:"Hey",heroCmd:"$ run bot -",langs:"Languages",tapf:"tap to filter",yr:"Your repos",shown:"shown",stR:"Repos",stPv:"Private",stPb:"Public",stSt:"Stars",stFk:"Forks",sLat:"Latest",sNam:"Name",sStar:"Stars",ago:"ago",tAll:"All",tFk:"Forks",s1:"Create token",s2:"Paste it above",s3:"Press Run",tag:"> run bots free, 24/7_",useTok:"Use a token",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",noAp:"No cookie (appstate) found. Put it in the repo as appstate.json, then press Run.",pubWarn:"⚠ Public repo: appstate.json is visible to everyone. A private repo keeps your cookie safe.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
+title:"BD BOT TEAM RUN WEB",users:"Bots",tU:"Total users",tB:"Total bots",usrs:"Users",yes:"Yes",no:"No",qRun:"Run the bot on {n}?",qStop:"⚠ Warning: stop the bot on {n}? Uptime will freeze.",qOut:"Log out? You will need your token again.",qRs:"Restart the bot?",files:"Files",back:"Back",hid:"Hidden for safety.",bin:"Binary file, not shown.",online:"Online",errC:"✖ Cookie not working (expired or broken)",errX:"✖ Bot stopped unexpectedly, check Log",badAp:"Cookie (appstate) is broken or empty. Put a fresh one, then press Run.",expAp:"Cookie (appstate) expired. Put a fresh one, then press Run.",netErr:"Connection problem. You are still logged in, reload the page.",hey:"Hey",heroCmd:"$ run bot -",langs:"Languages",tapf:"tap to filter",yr:"Your repos",shown:"shown",stR:"Repos",stPv:"Private",stPb:"Public",stSt:"Stars",stFk:"Forks",sLat:"Latest",sNam:"Name",sStar:"Stars",ago:"ago",tAll:"All",tFk:"Forks",s1:"Create token",s2:"Paste it above",s3:"Press Run",tag:"> run bots free, 24/7_",useTok:"Use a token",runN:"Running now",fk:"Fork bot",rs:"Restart",ap:"Appstate",sc:"Schedule",sy:"Sync",lg:"Log",save:"Save",clr:"Clear",done:"Done.",noAp:"No cookie (appstate) found. Put it in the repo as appstate.json, then press Run.",pubWarn:"⚠ Public repo: appstate.json is visible to everyone. A private repo keeps your cookie safe.",forkWarn:"This repo is NOT a fork of the official bot. Unknown code could steal your appstate. Continue only if you trust it.",schT:"Auto off time (Dhaka, hours 0-23)",from:"Off from hour",to:"Off until hour",sState:"Status",sUp:"Uptime",sRam:"RAM",sBm:"Bot memory",sRom:"ROM (disk)",sCpu:"CPU (processing)",sPing:"Ping",on:"● Running",off:"● Stopped",boot:"Starting… (1-2 min)",nodata:"No data yet. Press Run.",wi:"// What is this?",l1:"🚀 Run your Messenger bot free on your own GitHub",l2:"🔐 Your appstate is encrypted in your browser",l3:"♻️ Auto handover every 5h50m, uptime is kept",about:"About",logout:"Log out",close:"Close",
 loginT:"Run your Messenger bot for free",loginS:"Log in with GitHub, pick your bot repo and press Run. Your bot runs inside your own GitHub account.",
 tok:"GitHub token",tokph:"Paste token (ghp_… or github_pat_…)",mk:"Create token ↗ (repo + workflow)",go:"Log in",
 priv:"Your token is saved only in this browser. It is sent only to api.github.com.",
@@ -239,7 +248,7 @@ a:`<p>This site starts your Messenger bot on <b>GitHub Actions</b>, inside your 
 <p><b>How to use</b></p><ol><li>Fork the bot to your GitHub (keep it Public).</li><li>Create a token with <i>repo</i> and <i>workflow</i> access and log in here.</li><li>Find your bot repo and press Run.</li><li>Paste your appstate and press Start bot.</li><li>Use Status to check, Stop to stop.</li></ol>
 <p><b>Note</b>: GitHub may not allow 24/7 bots on Actions. Use at your own risk.</p>`},
 bn:{
-title:"BD BOT TEAM RUN WEB",users:"বট",usrs:"ইউজার",yes:"হ্যাঁ",no:"না",qRun:"{n} এ বট চালু করবেন?",qStop:"⚠ সতর্কতা: {n} এর বট বন্ধ করবেন? আপটাইম থেমে যাবে।",qOut:"লগআউট করবেন? আবার টোকেন দিতে হবে।",qRs:"বট রিস্টার্ট করবেন?",files:"ফাইল",back:"পিছনে",hid:"নিরাপত্তার জন্য লুকানো।",bin:"বাইনারি ফাইল, দেখানো যাচ্ছে না।",online:"অনলাইন",errC:"✖ কুকি কাজ করছে না (মেয়াদ উত্তীর্ণ বা নষ্ট)",errX:"✖ বট হঠাৎ বন্ধ হয়েছে, লগ দেখুন",badAp:"কুকি (appstate) নষ্ট বা ফাঁকা। নতুন কুকি বসিয়ে Run চাপুন।",expAp:"কুকি (appstate) মেয়াদ উত্তীর্ণ। নতুন কুকি বসিয়ে Run চাপুন।",netErr:"সংযোগে সমস্যা। আপনি লগইন আছেন, পেজ রিলোড করুন।",hey:"হাই",heroCmd:"$ বট চালান -",langs:"ভাষা",tapf:"ফিল্টারে চাপুন",yr:"আপনার রিপো",shown:"টি",stR:"রিপো",stPv:"প্রাইভেট",stPb:"পাবলিক",stSt:"স্টার",stFk:"ফর্ক",sLat:"নতুন",sNam:"নাম",sStar:"স্টার",ago:"আগে",tAll:"সব",tFk:"ফর্ক",s1:"টোকেন বানান",s2:"উপরে পেস্ট করুন",s3:"Run চাপুন",tag:"> বট চলুক ফ্রিতে, ২৪/৭_",useTok:"টোকেন দিন",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",noAp:"কুকি (appstate) নেই। রিপোতে appstate.json বসান, তারপর Run চাপুন।",pubWarn:"⚠ পাবলিক রিপো: appstate.json সবাই দেখতে পায়। কুকি নিরাপদ রাখতে প্রাইভেট রিপো ভালো।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
+title:"BD BOT TEAM RUN WEB",users:"বট",tU:"মোট ইউজার",tB:"মোট বট",usrs:"ইউজার",yes:"হ্যাঁ",no:"না",qRun:"{n} এ বট চালু করবেন?",qStop:"⚠ সতর্কতা: {n} এর বট বন্ধ করবেন? আপটাইম থেমে যাবে।",qOut:"লগআউট করবেন? আবার টোকেন দিতে হবে।",qRs:"বট রিস্টার্ট করবেন?",files:"ফাইল",back:"পিছনে",hid:"নিরাপত্তার জন্য লুকানো।",bin:"বাইনারি ফাইল, দেখানো যাচ্ছে না।",online:"অনলাইন",errC:"✖ কুকি কাজ করছে না (মেয়াদ উত্তীর্ণ বা নষ্ট)",errX:"✖ বট হঠাৎ বন্ধ হয়েছে, লগ দেখুন",badAp:"কুকি (appstate) নষ্ট বা ফাঁকা। নতুন কুকি বসিয়ে Run চাপুন।",expAp:"কুকি (appstate) মেয়াদ উত্তীর্ণ। নতুন কুকি বসিয়ে Run চাপুন।",netErr:"সংযোগে সমস্যা। আপনি লগইন আছেন, পেজ রিলোড করুন।",hey:"হাই",heroCmd:"$ বট চালান -",langs:"ভাষা",tapf:"ফিল্টারে চাপুন",yr:"আপনার রিপো",shown:"টি",stR:"রিপো",stPv:"প্রাইভেট",stPb:"পাবলিক",stSt:"স্টার",stFk:"ফর্ক",sLat:"নতুন",sNam:"নাম",sStar:"স্টার",ago:"আগে",tAll:"সব",tFk:"ফর্ক",s1:"টোকেন বানান",s2:"উপরে পেস্ট করুন",s3:"Run চাপুন",tag:"> বট চলুক ফ্রিতে, ২৪/৭_",useTok:"টোকেন দিন",runN:"এখন চলছে",fk:"বট ফর্ক",rs:"রিস্টার্ট",ap:"appstate",sc:"সময়সূচি",sy:"সিঙ্ক",lg:"লগ",save:"সেভ",clr:"মুছুন",done:"হয়ে গেছে।",noAp:"কুকি (appstate) নেই। রিপোতে appstate.json বসান, তারপর Run চাপুন।",pubWarn:"⚠ পাবলিক রিপো: appstate.json সবাই দেখতে পায়। কুকি নিরাপদ রাখতে প্রাইভেট রিপো ভালো।",forkWarn:"এই রিপো অফিসিয়াল বটের ফর্ক না। অচেনা কোড আপনার appstate চুরি করতে পারে। বিশ্বাস করলে তবেই চালিয়ে যান।",schT:"অটো বন্ধের সময় (ঢাকা, ঘণ্টা ০-২৩)",from:"বন্ধ শুরু (ঘণ্টা)",to:"বন্ধ শেষ (ঘণ্টা)",sState:"অবস্থা",sUp:"আপটাইম",sRam:"র‍্যাম",sBm:"বটের মেমোরি",sRom:"রম (ডিস্ক)",sCpu:"প্রসেসিং (CPU)",sPing:"পিং",on:"● চালু",off:"● বন্ধ",boot:"শুরু হচ্ছে… (১-২ মিনিট)",nodata:"এখনো ডাটা নেই। আগে Run চাপুন।",wi:"// এটা কী?",l1:"🚀 ফ্রিতে নিজের GitHub-এ মেসেঞ্জার বট চালান",l2:"🔐 appstate ব্রাউজারেই এনক্রিপ্ট হয়",l3:"♻️ প্রতি ৫ ঘণ্টা ৫০ মিনিটে অটো হ্যান্ডওভার, আপটাইম থাকে",about:"সম্পর্কে",logout:"লগআউট",close:"বন্ধ",
 loginT:"ফ্রিতে আপনার মেসেঞ্জার বট চালান",loginS:"GitHub দিয়ে লগইন করুন, বটের রিপো বেছে Run চাপুন। বট চলবে আপনার নিজের GitHub অ্যাকাউন্টে।",
 tok:"GitHub টোকেন",tokph:"টোকেন পেস্ট করুন (ghp_… বা github_pat_…)",mk:"টোকেন বানান ↗ (repo + workflow)",go:"লগইন",
 priv:"টোকেন শুধু এই ব্রাউজারে সেভ থাকে। এটা শুধু api.github.com-এ যায়।",
@@ -261,7 +270,7 @@ const t=k=>D[L][k]||k;
 function tr(){document.documentElement.lang=L==='bn'?'bn':'en';
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
- $('#ab').innerHTML=t('a');$('#l-en').classList.toggle('on',L==='en');$('#l-bn').classList.toggle('on',L==='bn');draw();ty();notice()}
+ $('#ab').innerHTML=t('a');$('#l-en').classList.toggle('on',L==='en');$('#l-bn').classList.toggle('on',L==='bn');draw();ty();notice();cntShow()}
 function setL(x){L=x;localStorage.lang=x;tr()}
 const op=i=>$('#'+i).classList.add('on'),cl=i=>$('#'+i).classList.remove('on');
 function say(m){const l=$('#log');l.classList.remove('hide');l.textContent+=m+'\n';l.scrollTop=1e9}
@@ -364,14 +373,18 @@ function fup(){files(FR,FP.split('/').slice(0,-1).join('/'))}
 const SRC='JUWEL-CHAT-BOT/BD-BOT-TEAM',TOPIC='bd-bot-team-run-web';
 async function fork(){try{await api('/repos/'+SRC+'/forks',{method:'POST',body:{default_branch_only:true}});alert(t('done'));setTimeout(enter,6000)}catch(e){alert(e.message)}}
 async function notice(){try{const j=await(await fetch('notice.json?t='+Date.now())).json(),m=j[L]||j.en||'',e=$('#nt');e.textContent=m;e.classList.toggle('hide',!m)}catch(e){}}
-async function count(){let items=[];
- try{const j=await(await fetch('https://api.github.com/search/repositories?q=topic:'+TOPIC+'+fork:true&per_page=100')).json();items=j.items||[]}catch(e){}
+let cfail=0,CNT=null;try{CNT=JSON.parse(localStorage.cnt_v2||'null')}catch(e){}
+function cntShow(){const c=CNT||{u:'—',b:'—',r:'—'};$('#cnt').innerHTML=[['👥',c.u,'tU'],['🤖',c.b,'tB'],['🟢',c.r,'runN']].map(([i,n,k])=>'<div><b>'+n+'</b><small>'+i+' '+t(k)+'</small></div>').join('')}
+async function count(){cntShow();if(CNT&&Date.now()-CNT.t<55000)return;
+ let items;const U='https://api.github.com/search/repositories?q=topic:'+TOPIC+'+fork:true&per_page=100';
+ for(const h of T?[{headers:{Authorization:'Bearer '+T}},{}]:[{}]){try{const j=await(await fetch(U,h)).json();if(Array.isArray(j.items)){items=j.items;break}}catch(e){}}
+ if(!items){if(cfail++<4)setTimeout(count,15000);return}
  const names=new Set(items.map(r=>r.full_name)),own=new Set(items.map(r=>r.owner.login));
  for(const f in P){if(P[f].watch&&!names.has(f)){names.add(f);own.add(f.split('/')[0])}}
  let run=0;const seen=new Set();
  await Promise.all(items.slice(0,100).map(async r=>{try{const d=await(await fetch('https://raw.githubusercontent.com/'+r.full_name+'/bot-stats/stats.json?t='+Date.now())).json();if(d.running&&Date.now()/1000-d.ts<150){run++;seen.add(r.full_name)}}catch(e){}}));
  for(const f in P){if(!seen.has(f)&&live(P[f]))run++}
- $('#cnt').textContent='👥 '+t('usrs')+': '+own.size+' · 🤖 '+t('users')+': '+names.size+' · 🟢 '+t('runN')+': '+run}
+ CNT={t:Date.now(),u:own.size,b:names.size,r:run};try{localStorage.cnt_v2=JSON.stringify(CNT)}catch(e){}cntShow()}
 function paint(f){const el=ST[f],p=P[f];if(!el||!p||!p.open||!el.isConnected)return;const d=p.d,q=k=>el.querySelector('[data-k='+k+']');
  const set=(k,v,x)=>{q(k).textContent=v;const u=el.querySelector('[data-b='+k+']');if(u)u.style.width=Math.min(100,Math.max(0,x*100))+'%'};
  const now=Date.now()/1000,ok=d&&(!p.launch||d.startedAt>=p.launch-120);let s='nodata',up=0;
