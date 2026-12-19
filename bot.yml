@@ -118,8 +118,8 @@ jobs:
             openssl enc -d -aes-256-cbc -pbkdf2 -pass env:STATE_KEY -in state.enc | tar xz || echo "state restore skipped"
           fi
           # cookie source: APPSTATE secret if set, else appstate.json from the repo
-          if [ -n "$APPSTATE" ]; then printf '%s' "$APPSTATE" > /tmp/appstate.src
-          elif [ -s appstate.json ]; then cp appstate.json /tmp/appstate.src
+          if [ -s appstate.json ] && python3 -c "import json,sys;a=json.load(open('appstate.json'));sys.exit(0 if isinstance(a,list) and any(isinstance(c,dict) and 'c_user' in (c.get('key'),c.get('name')) for c in a) else 1)" 2>/dev/null; then cp appstate.json /tmp/appstate.src
+          elif [ -n "$APPSTATE" ]; then printf '%s' "$APPSTATE" > /tmp/appstate.src
           else echo "::error::No appstate found (add appstate.json to the repo root)"; exit 1; fi
           H=$(sha256sum /tmp/appstate.src | cut -d' ' -f1)
           # refreshed cookies from the last run win, unless you replaced the source cookie
@@ -169,13 +169,13 @@ jobs:
             T=$(( $(now) - START ))
             if [ $((T-lb)) -ge 30 ]; then beat; lb=$T
               # cookie died / account locked while the process is still alive: stop and say why
-              TOT=$(wc -l < bot.log); NEW=$(tail -n +$((LN+1)) bot.log | head -n 400); LN=$TOT
+              TOT=$(wc -l < bot.log); NEW=$(sed -n "$((LN+1)),\$p" bot.log | tail -n 400); LN=$TOT
               HITS=$(printf '%s\n' "$NEW" | grep -cP "$DEADRE" || true)
               GOOD=$(printf '%s\n' "$NEW" | grep -ciE 'Login complete|Session validated|Fresh login OK' || true)
               [ "${GOOD:-0}" -gt 0 ] && DEAD=0
               DEAD=$((DEAD+${HITS:-0}))
               if [ "$DEAD" -ge 2 ]; then
-                ERR=cookie; printf '%s\n' "$NEW" | grep -qiE 'checkpoint|blocked|restrict|locked|disabled|account_inactive' && ERR=locked
+                ERR=cookie; grep -qiE 'checkpoint|blocked|restrict|locked|disabled|account_inactive' <<< "$NEW" && ERR=locked
                 echo "BOT_ERR=$ERR" >> "$GITHUB_ENV"; sent=1
                 tail -n 40 bot.log | sed -E 's/[A-Za-z0-9%_.-]{24,}/•••/g; s/[0-9]{9,}/•••/g' > /tmp/log.txt || true
                 echo "Facebook session dead ($ERR); stopping"
