@@ -13,6 +13,9 @@ on:
       handover:
         description: "yes = started by the previous run"
         default: "no"
+      resume:
+        description: "yes = continue the held uptime"
+        default: "no"
   schedule:
     - cron: "*/30 * * * *" # safety net: starts a run only if none is active
 
@@ -136,6 +139,10 @@ jobs:
             read -r S L < .state/uptime
             if [ $((NOW-L)) -lt 600 ]; then STARTED=$S; fi
           fi
+          # Resume after Hold: keep the uptime that was reached before the hold
+          if [ "${{ inputs.resume }}" = "yes" ] && [ -s .state/uptime ]; then
+            read -r S L < .state/uptime; STARTED=$((NOW-(L-S)))
+          fi
           prev=$(awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8, $5}' /proc/stat)
           beat(){
             local T cur CPU MT MU DT DU BM PING
@@ -156,10 +163,25 @@ jobs:
           }
           node guardian/start.js >> bot.log 2>&1 &   # not printed: public Actions logs stay clean
           BOT=$!
-          START=$(now); sent=0; lb=-30
+          START=$(now); sent=0; lb=-30; DEAD=0; LN=0
+          DEADRE='FATAL: Session|Login failed \[(?!NETWORK|TIMEOUT|RATE)|Fresh login failed \[(?!NETWORK|TIMEOUT|RATE)|Error retrieving userID|Cookie missing, invalid or expired|account_inactive|Session looks dead|Session invalidated|checkpoint'
           while kill -0 "$BOT" 2>/dev/null; do
             T=$(( $(now) - START ))
             if [ $((T-lb)) -ge 30 ]; then beat; lb=$T
+              # cookie died / account locked while the process is still alive: stop and say why
+              TOT=$(wc -l < bot.log); NEW=$(tail -n +$((LN+1)) bot.log | head -n 400); LN=$TOT
+              HITS=$(printf '%s\n' "$NEW" | grep -cP "$DEADRE" || true)
+              GOOD=$(printf '%s\n' "$NEW" | grep -ciE 'Login complete|Session validated|Fresh login OK' || true)
+              [ "${GOOD:-0}" -gt 0 ] && DEAD=0
+              DEAD=$((DEAD+${HITS:-0}))
+              if [ "$DEAD" -ge 2 ]; then
+                ERR=cookie; printf '%s\n' "$NEW" | grep -qiE 'checkpoint|blocked|restrict|locked|disabled|account_inactive' && ERR=locked
+                echo "BOT_ERR=$ERR" >> "$GITHUB_ENV"; sent=1
+                tail -n 40 bot.log | sed -E 's/[A-Za-z0-9%_.-]{24,}/•••/g; s/[0-9]{9,}/•••/g' > /tmp/log.txt || true
+                echo "Facebook session dead ($ERR); stopping"
+                kill -TERM "$BOT"; for i in $(seq 1 25); do kill -0 "$BOT" 2>/dev/null || break; sleep 1; done
+                kill -KILL "$BOT" 2>/dev/null || true; break
+              fi
               if [ -z "$MANUAL" ] && inwin; then
                 echo "Scheduled off time"; echo "SCHED_STOP=1" >> "$GITHUB_ENV"; sent=1
                 kill -TERM "$BOT"; for i in $(seq 1 25); do kill -0 "$BOT" 2>/dev/null || break; sleep 1; done
